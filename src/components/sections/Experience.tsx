@@ -4,12 +4,27 @@ import { motion, useInView } from 'framer-motion';
 
 const timelineItems = [
   {
-    year: 'Feb 2026 - Present',
-    role: 'Ambassador',
-    company: 'Stellar Open Source',
+    year: '2026 - Present',
+    role: 'Full-Stack Developer, Blockchain Engineer & Open Source Contributor',
+    company: 'Self-Employed',
     description:
-      'Working on projects and contributing to the Stellar open source community.',
-    tags: ['Stellar', 'Web3', 'JavaScript'],
+      'Building full-stack and blockchain products, shipping smart contracts and apps, and contributing to open source.',
+    tags: ['Full-Stack', 'Blockchain', 'Open Source'],
+  },
+  {
+    year: 'Sep 2026 - Nov 2026',
+    role: 'Analyst',
+    company: 'HUDL',
+    description: 'Worked as a sports analyst at HUDL for two months.',
+    tags: ['Sports Analysis', 'Data', 'Analytics'],
+  },
+  {
+    year: '2026',
+    role: 'Developer',
+    company: 'Stellar Developers Program',
+    description:
+      'Built projects in the Stellar Developers Program and earned ₹60K for them, finishing in the top 2 of 5,000+ developers.',
+    tags: ['Stellar', 'Web3', 'Top 2'],
   },
   {
     year: 'May 2025 - Oct 2025',

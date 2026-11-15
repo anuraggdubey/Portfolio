@@ -15,10 +15,10 @@ export interface AchievementItem {
 
 export const achievements: AchievementItem[] = [
   {
-    title: '₹60K+ Grants in Stellar Program',
-    tag: '₹60K+ Awarded',
-    org: 'Stellar Development Foundation / Ecosystem',
-    desc: 'Secured ₹60,000+ in builder grants and ecosystem rewards for active development and open-source contributions on Stellar.',
+    title: 'Top 2 in Stellar Developers Program',
+    tag: 'Top 2 of 5,000+',
+    org: 'Stellar Developers Program',
+    desc: 'Ranked in the top 2 out of 5,000+ developers in the Stellar Developers Program, and earned ₹60K for the projects I built.',
     image: stellarImg,
     icon: Sparkles,
   },

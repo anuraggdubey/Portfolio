@@ -30,10 +30,23 @@ const education = [
 
 const experience = [
   {
-    year: 'Feb 2026 – Present',
-    role: 'Open Source Contributor & Ambassador',
-    org: 'Stellar',
-    desc: 'Working on projects and contributing to the Stellar open source community.',
+    year: '2026 – Present',
+    role: 'Full-Stack Developer, Blockchain Engineer & Open Source Contributor',
+    org: 'Self-Employed',
+    desc: 'Building full-stack and blockchain products, shipping smart contracts and apps, and contributing to open source.',
+  },
+  {
+    year: 'Sep 2026 – Nov 2026',
+    role: 'Analyst',
+    org: 'HUDL',
+    desc: 'Worked as a sports analyst at HUDL for two months.',
+    image: '/logos/hudl.png',
+  },
+  {
+    year: '2026',
+    role: 'Developer',
+    org: 'Stellar Developers Program',
+    desc: 'Built projects in the Stellar Developers Program and earned ₹60K for them, finishing in the top 2 of 5,000+ developers.',
     image: stellarImg,
   },
   {

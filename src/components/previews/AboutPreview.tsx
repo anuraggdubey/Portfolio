@@ -8,9 +8,21 @@ import rumiImg from '../../../ss/rumi.png';
 
 const workExperience = [
   {
-    company: 'Stellar Open Source',
-    role: 'Open Source Developer',
-    duration: 'Feb 2026 - Current',
+    company: 'Self-Employed',
+    role: 'Full-Stack Developer, Blockchain Engineer & Open Source Contributor',
+    duration: '2026 - Present',
+    logo: '/logos/self-employed.png',
+  },
+  {
+    company: 'HUDL',
+    role: 'Analyst',
+    duration: 'Sep 2026 - Nov 2026',
+    logo: '/logos/hudl.png',
+  },
+  {
+    company: 'Stellar Developers Program',
+    role: 'Developer',
+    duration: '2026',
     logo: stellarImg,
   },
   {
@@ -43,7 +55,7 @@ const AboutPreview = () => {
           </h2>
 
           <p className="mt-2 text-left text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]">
-            Building AI and Web3 products that solve real-world problems. Open-source contributor to Stellar, Stellar Brand Ambassador, and recipient of ₹60K+ in ecosystem rewards. Passionate about fintech, automation, and turning ideas into scalable products.
+            Building AI and Web3 products that solve real-world problems. Full-stack developer, blockchain engineer and open-source contributor. Top 2 of 5,000+ developers in the Stellar Developers Program, with ₹60K earned for building projects. Passionate about fintech, automation, and turning ideas into scalable products.
           </p>
 
           {/* Work Experience Section */}

@@ -19,6 +19,15 @@ type ProjectPreviewItem = {
 
 const topProjects: ProjectPreviewItem[] = [
   {
+    title: 'TapPay',
+    description:
+      'Multi-chain phone-to-phone contactless payments. Tap over NFC or send to an @username, with no seed phrases and keys kept on-device. Contracts live on mainnet; still actively building.',
+    tech: ['React Native', 'TypeScript', 'Solidity', 'NFC', 'Stablecoins'],
+    image: 'https://raw.githubusercontent.com/anuraggdubey/Tap-Pay/main/docs/screenshots/social/Home.jpg',
+    github: 'https://github.com/anuraggdubey/Tap-Pay',
+    live: 'https://tapxpay.vercel.app/',
+  },
+  {
     title: 'Verity',
     description:
       'A merge gate for agent-generated finance work. Built to solve the control environment problem in autonomous finance agents with isolated cases, deterministic controls, and structured repair. Winner of global hackathon Syndicate by Maximor.',

@@ -25,6 +25,19 @@ type Project = {
 
 const projects: Project[] = [
   {
+    id: 11,
+    title: 'TapPay',
+    description:
+      'Multi-chain phone-to-phone contactless payments. Tap two phones over NFC or send to an @username, with no seed phrases (passkey onboarding) and non-custodial keys kept on-device. Smart contracts are live on mainnet, and I am still actively building it.',
+    tech: ['React Native', 'TypeScript', 'Solidity', 'NFC', 'Stablecoins', 'Supabase'],
+    categories: ['Web3', 'FinTech'],
+    status: '🚀 Actively building',
+    date: '2026',
+    image: 'https://raw.githubusercontent.com/anuraggdubey/Tap-Pay/main/docs/screenshots/social/Home.jpg',
+    github: 'https://github.com/anuraggdubey/Tap-Pay',
+    live: 'https://tapxpay.vercel.app/',
+  },
+  {
     id: 1,
     title: 'Verity',
     description:
