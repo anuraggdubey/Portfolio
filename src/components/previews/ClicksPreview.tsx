@@ -31,11 +31,10 @@ const ClicksPreview = () => {
             className="mt-2 text-[15px] font-semibold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
             style={displayStyle}
           >
-            Pinterest Picks
+            Pins I'm lowkey obsessed with
           </h2>
           <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground sm:text-[12px]">
-            A glimpse into things I find inspiring — designs, vibes, and visual
-            bookmarks from my Pinterest boards.
+            Designs, vibes and visuals saved from my Pinterest boards. Aesthetic fr.
           </p>
 
           {/* Pin grid — 3 columns on desktop, 2 on mobile */}

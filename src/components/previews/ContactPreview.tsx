@@ -26,15 +26,15 @@ const ContactPreview = () => {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <div className="section-kicker justify-center">Say hello</div>
+          <div className="section-kicker justify-center">Hit me up</div>
           <h2
             className="mt-2 text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
             style={displayStyle}
           >
-            Let's build something meaningful
+            Let's cook something meaningful
           </h2>
           <p className="mx-auto mt-1.5 max-w-sm text-[10px] leading-relaxed text-muted-foreground sm:text-[11px]">
-            Got an idea or just want to say hey — I'm all ears.
+            Got an idea? Wanna collab? Or just say hey? I'm all yours.
           </p>
 
           {/* Social icons */}
@@ -64,7 +64,7 @@ const ContactPreview = () => {
             onClick={() => navigate('/contact')}
             className="group mt-4 inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-[10px] font-semibold text-background shadow-[0_6px_20px_hsl(var(--foreground)/0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_hsl(var(--foreground)/0.16)] sm:text-[11px]"
           >
-            Send a message
+            Slide into my inbox
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
         </motion.div>

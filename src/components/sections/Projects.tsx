@@ -344,11 +344,10 @@ const Projects = () => {
                 className="text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
                 style={displayStyle}
               >
-                Featured Projects
+                Stuff I've shipped
               </h2>
               <p className="mt-2 max-w-2xl text-[11px] leading-6 text-muted-foreground sm:text-[12px]">
-                A collection of projects I've built — from AI-powered platforms
-                to blockchain registries and e-commerce experiences.
+                AI agents, on-chain apps, payments and more. All shipped, zero vaporware.
               </p>
             </div>
             <div className="rounded-full border border-border bg-background/70 px-3 py-1.5 text-[9px] font-mono uppercase tracking-[0.2em] text-muted-foreground">

@@ -19,7 +19,7 @@ const timelineItems = [
     tags: ['Sports Analysis', 'Data', 'Analytics'],
   },
   {
-    year: '2026',
+    year: 'Feb 2026 - Aug 2026',
     role: 'Developer',
     company: 'Stellar Developers Program',
     description:

@@ -126,11 +126,10 @@ const MyClicks = () => {
                 className="text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
                 style={displayStyle}
               >
-                Pinterest Picks
+                Pins I'm lowkey obsessed with
               </h2>
               <p className="mt-2 max-w-2xl text-[11px] leading-6 text-muted-foreground sm:text-[12px]">
-                A curated collection of visuals, moods, and references I've
-                saved — from design inspiration to everyday aesthetics.
+                Visuals, moods and references I've saved. Design inspo and everyday aesthetics, all vibes.
               </p>
             </div>
             <div className="rounded-full border border-border bg-background/70 px-3 py-1.5 text-[9px] font-mono uppercase tracking-[0.2em] text-muted-foreground">

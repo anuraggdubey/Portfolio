@@ -115,7 +115,7 @@ const ProjectsPreview = () => {
             className="mt-2 text-[15px] font-semibold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
             style={displayStyle}
           >
-            Featured Projects
+            Stuff I've shipped
           </h2>
 
           <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2">

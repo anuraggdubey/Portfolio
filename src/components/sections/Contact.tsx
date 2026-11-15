@@ -66,15 +66,15 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
         >
           {/* Header */}
-          <div className="section-kicker">Say hello</div>
+          <div className="section-kicker">Hit me up</div>
           <h2
             className="mt-2 text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
             style={displayStyle}
           >
-            Let's build something meaningful
+            Let's cook something meaningful
           </h2>
           <p className="mt-1.5 max-w-md text-[11px] leading-relaxed text-muted-foreground sm:text-[12px]">
-            Got an idea, a collaboration, or just want to say hey — I'm all ears.
+            Got an idea? Wanna collab? Or just here to say hey? My DMs are open, I'm all yours.
           </p>
         </motion.div>
 
@@ -116,7 +116,7 @@ const Contact = () => {
               <textarea
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Your message..."
+                placeholder="Spill it..."
                 rows={4}
                 className={`${fieldBase} resize-none ${errors.message ? '!ring-destructive/50' : ''}`}
               />
@@ -131,12 +131,12 @@ const Contact = () => {
             >
               {status === 'idle' && (
                 <>
-                  Send message
+                  Send it
                   <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </>
               )}
               {status === 'sending' && 'Sending...'}
-              {status === 'sent' && 'Sent ✓'}
+              {status === 'sent' && 'Sent ✓ talk soon'}
               {status === 'error' && 'Try again'}
             </button>
           </motion.form>

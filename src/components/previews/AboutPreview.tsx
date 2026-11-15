@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { achievements } from '@/data/achievements';
+import FoundedSection from '@/components/FoundedSection';
 
 import stellarImg from '../../../ss/stellar.png';
 import rumiImg from '../../../ss/rumi.png';
@@ -22,13 +23,13 @@ const workExperience = [
   {
     company: 'Stellar Developers Program',
     role: 'Developer',
-    duration: '2026',
+    duration: 'Feb 2026 - Aug 2026',
     logo: stellarImg,
   },
   {
     company: 'RUMI Care',
     role: 'Documentation Intern',
-    duration: '3 Months',
+    duration: 'May 2025 - Oct 2025',
     logo: rumiImg,
   }
 ];
@@ -55,7 +56,7 @@ const AboutPreview = () => {
           </h2>
 
           <p className="mt-2 text-left text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]">
-            Building AI and Web3 products that solve real-world problems. Full-stack developer, blockchain engineer and open-source contributor. Top 2 of 5,000+ developers in the Stellar Developers Program, with ₹60K earned for building projects. Passionate about fintech, automation, and turning ideas into scalable products.
+            Building AI and Web3 products that solve real problems. Full-stack dev, blockchain engineer and open-source contributor. Top 2 out of 5,000+ devs in the Stellar Developers Program, and ₹60K earned just for building. Into fintech, automation and turning ideas into things people actually use.
           </p>
 
           {/* Work Experience Section */}
@@ -98,12 +99,20 @@ const AboutPreview = () => {
             ))}
           </div>
 
+          {/* Founded / built */}
+          <div className="mt-8">
+            <FoundedSection
+              titleClassName="text-[20px] font-bold text-foreground sm:text-[24px]"
+              titleStyle={displayStyle}
+            />
+          </div>
+
           {/* Achievements Section */}
           <h2
             className="mt-8 text-[20px] font-bold text-foreground sm:text-[24px]"
             style={displayStyle}
           >
-            Achievements
+            Wins
           </h2>
 
           <div className="mt-4 flex flex-col gap-5">
@@ -111,12 +120,12 @@ const AboutPreview = () => {
               const Icon = item.icon;
               return (
                 <div key={index} className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-card p-1 sm:h-14 sm:w-14 mt-0.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card sm:h-14 sm:w-14 mt-0.5">
                     {item.image ? (
                       <img 
                         src={item.image} 
                         alt={item.title} 
-                        className="h-full w-full rounded-full object-contain"
+                        className="h-full w-full object-cover"
                         onError={(e) => {
                           e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.title)}&background=random`;
                         }}

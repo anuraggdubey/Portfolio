@@ -1,6 +1,7 @@
 import { Award, LucideIcon, Sparkles, Trophy } from 'lucide-react';
 import stellarImg from '../../ss/stellar.png';
 import execraImg from '../../ss/execra.png';
+import gdgImg from '../../ss/gdg.png';
 
 export interface AchievementItem {
   title: string;
@@ -33,13 +34,32 @@ export const achievements: AchievementItem[] = [
     icon: Award,
   },
   {
-    title: 'Global Hackathon Winner — Syndicate by Maximor',
-    tag: '🏆 1st Place Global',
-    org: 'AO (Agent Orchestrator) · AI India Grants · Dodo Payments',
-    desc: 'Won global hackathon for building Verity — an autonomous merge gate with deterministic controls and structured repair for AI finance agents.',
+    title: 'Winner — Syndicate by Maximor',
+    tag: '🏆 Track Winner',
+    org: 'Global Hackathon · AO, AI India Grants & Dodo Payments',
+    desc: 'Won a track at the global hackathon (awarded in credits) for building Verity — an autonomous merge gate with deterministic controls and structured repair for AI finance agents.',
     link: 'https://github.com/anuraggdubey/verity',
     linkLabel: 'View Verity on GitHub',
+    image: '/logos/syndicate.png',
     icon: Trophy,
+  },
+  {
+    title: 'Socials Prize — Monad Blitz Mumbai',
+    tag: '🏆 Socials Prize',
+    org: 'Monad Blitz · Mumbai',
+    desc: 'Won the Socials prize for TapPay, a phone-to-phone contactless payments app built on Monad.',
+    link: 'https://github.com/anuraggdubey/Tap-Pay',
+    linkLabel: 'View TapPay on GitHub',
+    image: '/logos/monad.png',
+    icon: Trophy,
+  },
+  {
+    title: 'Top 20 Finalist — Build & Grow AI Hackathon 2.0',
+    tag: '🔥 Top 20',
+    org: 'NMIMS · Google GDG',
+    desc: 'Reached the top 20 out of hundreds of teams in a 24-hour AI hackathon sponsored by Google GDG.',
+    image: gdgImg,
+    icon: Award,
   },
   {
     title: 'Intercollegiate Sports Champion',

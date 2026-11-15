@@ -20,6 +20,7 @@ const Footer = () => {
               </p>
             </div>
             <p className="mt-3 max-w-sm text-xs leading-5 text-muted-foreground">
+              Made in Mumbai. Fueled by chai and caffeine.
             </p>
           </div>
 

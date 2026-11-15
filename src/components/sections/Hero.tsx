@@ -54,14 +54,14 @@ const Hero = () => {
                 onClick={() => navigate('/contact')}
                 className="rounded-[6px] border border-foreground/75 bg-background px-2.5 py-1 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
               >
-                Say hello
+                Hit me up
               </button>
             </div>
           </div>
         </div>
 
         <p className="mt-5 font-sans text-[16px] font-normal leading-6 tracking-normal text-muted-foreground">
-          A guy into code & sports. Turning Web2 and Web3 ideas into products people can actually use.
+          Into code & sports. Turning Web2 and Web3 ideas into products people actually use, no cap.
         </p>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5 font-sans text-[16px] text-muted-foreground">

@@ -2,12 +2,11 @@ import { useRef } from 'react';
 import { ArrowRight, Award, BriefcaseBusiness, ExternalLink, GraduationCap, Trophy } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import { achievements, type AchievementItem } from '@/data/achievements';
+import FoundedSection from '@/components/FoundedSection';
 
 import mumbaiUniImg from '../../../ss/mumbai uni.png';
 import rumiImg from '../../../ss/rumi.png';
 import stellarImg from '../../../ss/stellar.png';
-import codexImg from '../../../ss/codex.png';
-import starknetImg from '../../../ss/starknet.png';
 import gdgImg from '../../../ss/gdg.png';
 
 
@@ -43,14 +42,14 @@ const experience = [
     image: '/logos/hudl.png',
   },
   {
-    year: '2026',
+    year: 'Feb 2026 – Aug 2026',
     role: 'Developer',
     org: 'Stellar Developers Program',
     desc: 'Built projects in the Stellar Developers Program and earned ₹60K for them, finishing in the top 2 of 5,000+ developers.',
     image: stellarImg,
   },
   {
-    year: 'May 2025 - July 2025',
+    year: 'May 2025 – Oct 2025',
     role: 'Documentation Intern',
     org: 'RumiCare International Conference',
     desc: 'Documentation for the RumiCare International Conference.',
@@ -58,73 +57,33 @@ const experience = [
   }
 ];
 
-const hackathons = [
+const hackathons: HackathonEntry[] = [
   {
-    title: 'Syndicate by Maximor',
-    venue: 'Global Hackathon · AO, AI India Grants & Dodo Payments',
-    duration: 'Global Hackathon',
-    result: '🏆 Global 1st Place Winner',
-    desc: 'Won 1st place globally building Verity — an autonomous merge gate and deterministic control environment for AI finance agents.',
+    title: "Syndicate by Maximor",
+    venue: "Global Hackathon · AO, AI India Grants & Dodo Payments",
+    duration: "Sep 2026",
+    result: "🏆 Winner — track win, awarded in credits",
+    desc: "Won a track at this 30-hour global hackathon with Verity — an autonomous merge gate and deterministic control environment for AI finance agents.",
     cert: null,
+    image: "/logos/syndicate.png",
   },
   {
-    title: 'ZeroDay National Hackathon',
-    venue: 'SIES College',
-    duration: '30 hours',
-    result: 'Participant',
-    desc: 'National-level 30-hour hackathon — built solutions under time pressure and tight teamwork constraints.',
-    cert: '/certificate/ZeroDay Certificate .pdf',
+    title: "Monad Blitz Mumbai",
+    venue: "Monad · Mumbai",
+    duration: "Jun 2026",
+    result: "🏆 Won the Socials prize",
+    desc: "Won the Socials prize with TapPay — phone-to-phone contactless payments over NFC and @username on Monad.",
+    cert: null,
+    image: "/logos/monad.png",
   },
   {
-    title: 'SHUBARAMBH Intercollegiate',
-    venue: 'Atharva College',
-    duration: 'Intercollegiate',
-    result: '🏆 3rd Place',
-    desc: 'Won 3rd place by shipping a competitive project solution during an intercollegiate hackathon.',
-    cert: '/certificate/shubharambh.pdf',
-  },
-  {
-    title: 'Build & Grow AI Hackathon 2.0',
-    venue: 'NMIMS College · Google GDG',
-    duration: '24 hours',
-    result: '🔥 Top 20 Finalist',
-    desc: 'Reached top 20 out of hundreds of teams in a Google GDG-sponsored 24-hour AI hackathon.',
-    cert: '/certificate/GDG Certificate.pdf',
+    title: "Build & Grow AI Hackathon 2.0",
+    venue: "NMIMS College · Google GDG",
+    duration: "24 hours",
+    result: "🔥 Top 20 Finalist",
+    desc: "Reached top 20 out of hundreds of teams in a Google GDG-sponsored 24-hour AI hackathon.",
+    cert: "/certificate/GDG Certificate.pdf",
     image: gdgImg,
-  },
-  {
-    title: 'HackFusion Hackathon',
-    venue: 'Sardar Patel Institute of Technology',
-    duration: 'Hackathon',
-    result: 'Participant',
-    desc: 'High-pressure hackathon focused on rapid collaboration and prototype delivery.',
-    cert: '/certificate/Hackfusion Certificate.pdf',
-  },
-  {
-    title: 'Starknet Blitz',
-    venue: 'Mumbai · Web3',
-    duration: 'Web3 Hackathon',
-    result: 'Participant',
-    desc: 'Web3-focused hackathon exploring blockchain development on the Starknet ecosystem.',
-    cert: null,
-    image: starknetImg,
-  },
-  {
-    title: 'OpenAi Codex Hackathon',
-    venue: 'Mumbai · Web3',
-    duration: '12hrs OpenAI Hackathon',
-    result: 'Participant',
-    desc: 'Built an Ai agent marketplace where user can create thier own agent and earn on the usage of the agents',
-    cert: null,
-    image: codexImg,
-  },
-  {
-    title: 'Unthink Hackathon',
-    venue: 'MH Saboo Siddik College Mumbai',
-    duration: '12 Hrs',
-    result: 'Participant',
-    desc: 'Participated in a 12-hour hackathon built an Desktop application NelAi solevs the context switching problem by running two things simultaneously on the desktop and providing a seamless experience to the user.',
-    cert: null,
   },
 ];
 
@@ -196,6 +155,14 @@ const Marker = ({
       : tone === 'experience'
         ? 'bg-[linear-gradient(135deg,hsl(var(--accent2)/0.18),hsl(var(--accent)/0.12))]'
         : 'bg-[linear-gradient(135deg,hsl(var(--accent)/0.30),hsl(var(--accent2)/0.18))]';
+
+  if (image && tone === 'hackathon') {
+    return (
+      <div className="mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-border/80 bg-card">
+        <img src={image} alt={label} loading="lazy" className="h-full w-full object-cover" />
+      </div>
+    );
+  }
 
   if (image) {
     return (
@@ -305,7 +272,7 @@ const HackathonsSection = ({ items }: { items: HackathonEntry[] }) => (
           key={item.title}
           {...itemMotion}
           transition={{ duration: 0.35, delay: index * 0.04 }}
-          className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-2.5"
+          className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-3"
         >
           <Marker label={item.title.slice(0, 2).toUpperCase()} tone="hackathon" image={item.image} />
           <div className="min-w-0">
@@ -347,7 +314,7 @@ const AchievementsSection = ({ items }: { items: AchievementItem[] }) => (
     transition={{ duration: 0.4 }}
     className="mt-14"
   >
-    <SectionTitle icon={Award} title="Achievements" />
+    <SectionTitle icon={Award} title="Wins" />
     <div className="mt-5 flex flex-col gap-5">
       {items.map((item, index) => {
         const Icon = item.icon;
@@ -358,12 +325,12 @@ const AchievementsSection = ({ items }: { items: AchievementItem[] }) => (
             transition={{ duration: 0.35, delay: index * 0.04 }}
             className="flex items-start gap-4"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-card p-1 sm:h-14 sm:w-14 mt-0.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card sm:h-14 sm:w-14 mt-0.5">
               {item.image ? (
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-full w-full rounded-full object-contain"
+                  className="h-full w-full object-cover"
                   onError={(e) => {
                     e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.title)}&background=random`;
                   }}
@@ -431,9 +398,7 @@ const About = () => {
             Hey, Anurag here.
           </h2>
           <p className="mt-2 text-justify text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
-            I am a Web2 & Web3 developer building sharp, readable,
-            and dependable interfaces — spanning payments, AI, and blockchain. And making ideas into real, usable products is what I love doing.
-            When I am not building, I am watching stuffs or playing sports. Currently just contributing in tech and open source work. If you wanna talk bout work nd other stuff let's get in touch.
+            I'm a Web2 & Web3 dev building clean, dependable stuff across payments, AI and blockchain. Turning ideas into real products people actually use is what I live for. When I'm not building, I'm watching shows or playing sports. Right now I'm locked in on tech and open source. Wanna talk work, or anything else? Hit me up.
           </p>
           <a
             href="https://drive.google.com/file/d/1bt9Tsu6Tbvujwo0l1flfq3fJDG0jgrYv/view?usp=sharing"
@@ -447,6 +412,12 @@ const About = () => {
 
         <EducationSection items={education} />
         <ExperienceSection items={experience} />
+        <div className="mt-14">
+          <FoundedSection
+            titleClassName="text-[15px] font-semibold leading-5 tracking-[-0.04em] text-foreground sm:text-[16px]"
+            titleStyle={displayStyle}
+          />
+        </div>
         <AchievementsSection items={achievements} />
         <HackathonsSection items={hackathons} />
       </motion.div>
