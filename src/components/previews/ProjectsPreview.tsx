@@ -27,6 +27,7 @@ const topProjects: ProjectPreviewItem[] = [
     description:
       'Contactless crypto payments. Tap two phones over NFC or send to an @username and it settles on-chain in about a second. No seed phrases, and your keys never leave your phone. Live on Monad mainnet, and I am still building it.',
     tech: ['React Native', 'TypeScript', 'Solidity', 'NFC', 'Stablecoins'],
+    image: 'https://raw.githubusercontent.com/anuraggdubey/Tap-Pay/main/docs/screenshots/social/Home.jpg',
     github: 'https://github.com/anuraggdubey/Tap-Pay',
     live: 'https://tapxpay.vercel.app/',
   },
@@ -105,7 +106,7 @@ const ProjectsPreview = () => {
   return (
     <section
       id="projects"
-      className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5"
+      className="section-padding relative overflow-hidden !py-6 sm:!py-7 md:!py-8"
     >
       <div ref={ref} className="relative">
         <motion.div
@@ -113,72 +114,88 @@ const ProjectsPreview = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="section-kicker">My stuff</div>
-          <h2 className="t-heading mt-2" style={displayStyle}>
-            Stuff I've shipped
-          </h2>
-
-          <ShowMore className="mt-5 sm:mt-6" listClassName="flex flex-col gap-6" restGap="pt-6" noun="projects">
+          <ShowMore
+            initial={2}
+            noun="projects"
+            listClassName="grid gap-4 sm:grid-cols-2"
+            restGap="pt-4"
+            heading={
+              <>
+                <div className="section-kicker">My stuff</div>
+                <h2 className="t-heading mt-2" style={displayStyle}>
+                  Stuff I've shipped
+                </h2>
+              </>
+            }
+          >
             {topProjects.map((project) => (
-              <article key={project.title} className="flex items-start gap-4">
-                {/* thumbnail, same size as the logos in work experience and wins */}
-                <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border text-foreground sm:h-14 sm:w-14">
-                  {project.title === 'TapPay' ? (
-                    <TapPayLogo className="h-7 w-7 sm:h-8 sm:w-8" />
-                  ) : project.image ? (
+              <article
+                key={project.title}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_40px_-16px_hsl(var(--brand)/0.45)]"
+              >
+                {/* preview */}
+                <a
+                  href={project.live || project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.title}`}
+                  className="relative block aspect-[16/10] overflow-hidden bg-secondary/50"
+                >
+                  {project.image ? (
                     <img
                       src={project.image}
                       alt={`${project.title} preview`}
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       loading="lazy"
                       draggable={false}
                     />
                   ) : (
-                    <Github className="h-5 w-5 text-muted-foreground" />
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand/15 via-transparent to-brand/5 text-foreground">
+                      {project.title === 'TapPay' ? <TapPayLogo className="h-12 w-12" /> : <Github className="h-8 w-8 text-muted-foreground/60" />}
+                    </div>
                   )}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-[15px] font-semibold text-foreground sm:text-[16px]">{project.title}</h3>
-                    {project.status && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                        <span className="relative flex h-1.5 w-1.5">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        </span>
-                        {project.status}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                  {project.status && (
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground/80 backdrop-blur">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       </span>
-                    )}
-                  </div>
+                      {project.status}
+                    </span>
+                  )}
+                  <span className="absolute right-3 top-3 flex h-7 w-7 translate-y-1 items-center justify-center rounded-full bg-foreground text-background opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </a>
 
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">
-                    {project.description}
-                  </p>
-
-                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground/80">
+                {/* body */}
+                <div className="flex flex-1 flex-col gap-2 p-4">
+                  <h3 className="text-[15px] font-semibold text-foreground" style={displayStyle}>
+                    {project.title}
+                  </h3>
+                  <p className="line-clamp-3 text-[12px] leading-relaxed text-muted-foreground">{project.description}</p>
+                  <p className="mt-auto pt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground/80">
                     {project.tech.join(' · ')}
                   </p>
-
-                  <div className="mt-2 flex flex-wrap items-center gap-4">
+                  <div className="flex items-center gap-4 border-t border-border/60 pt-2.5">
                     {project.live && (
                       <a
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1 text-[12px] font-medium text-foreground underline decoration-border underline-offset-[5px] transition-colors hover:decoration-foreground"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
                       >
                         Check it out
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                     )}
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
                     >
-                      <Github className="h-3.5 w-3.5" /> Repo
+                      <Github className="h-3 w-3" /> Repo
                     </a>
                   </div>
                 </div>

@@ -6,6 +6,7 @@ import Hero from '@/components/sections/Hero';
 import AboutPreview from '@/components/previews/AboutPreview';
 import SkillsPreview from '@/components/previews/SkillsPreview';
 import ProjectsPreview from '@/components/previews/ProjectsPreview';
+import GithubActivity from '@/components/GithubActivity';
 import ClicksPreview from '@/components/previews/ClicksPreview';
 import ContactPreview from '@/components/previews/ContactPreview';
 import Footer from '@/components/sections/Footer';
@@ -52,6 +53,7 @@ const Index = () => {
         <AboutPreview />
         <SkillsPreview />
         <ProjectsPreview />
+        <GithubActivity />
         <ClicksPreview />
         <ContactPreview />
       </motion.main>

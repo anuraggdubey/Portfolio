@@ -172,26 +172,23 @@ const SkillsPreview = () => {
   const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
-    <section id="skills" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
+    <section id="skills" className="section-padding relative overflow-hidden !py-6 sm:!py-7 md:!py-8">
       <div ref={ref} className="relative">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="section-kicker">Stack</div>
-          <h2
-            className="t-heading mt-1.5"
+        <ShowMore
+          noun="stacks"
+          listClassName="space-y-5"
+          heading={
+            <>
+              <div className="section-kicker">Stack</div>
+              <h2
+            className="t-heading mt-2"
             style={displayStyle}
           >
             The loadout
           </h2>
-          <p className="t-sub mt-1">
-            The stack I reach for when I'm building. Web, mobile, AI and chain.
-          </p>
-        </motion.div>
-
-        <ShowMore className="mt-5 sm:mt-6" listClassName="space-y-5" noun="stacks">
+            </>
+          }
+        >
           {categories.map((cat, catIdx) => (
             <motion.div
               key={cat.label}

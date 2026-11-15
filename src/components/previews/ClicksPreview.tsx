@@ -18,7 +18,7 @@ const ClicksPreview = () => {
   return (
     <section
       id="clicks"
-      className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5"
+      className="section-padding relative overflow-hidden !py-6 sm:!py-7 md:!py-8"
     >
       <div ref={ref} className="relative">
         <motion.div

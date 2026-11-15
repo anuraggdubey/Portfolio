@@ -20,7 +20,7 @@ const ContactPreview = () => {
   const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
-    <section id="contact" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
+    <section id="contact" className="section-padding relative overflow-hidden !py-6 sm:!py-7 md:!py-8">
       <div ref={ref} className="relative">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

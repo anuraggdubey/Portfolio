@@ -41,7 +41,7 @@ const AboutPreview = () => {
   const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
-    <section id="about" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
+    <section id="about" className="section-padding relative overflow-hidden !py-6 sm:!py-7 md:!py-8">
       <div ref={ref} className="relative">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -57,18 +57,11 @@ const AboutPreview = () => {
           </h2>
 
           <p className="t-sub mt-2 text-left">
-            Full-stack dev, blockchain engineer and open-source contributor. I build AI and Web3 stuff that actually solves real problems, not just vibes. Placed top 2 out of 5,000+ devs in the Stellar Developers Program and earned ₹60K just for building. Now I'm locked in on TapPay, my own payments app, and honestly I'm just getting started. Fintech, automation, shipping fast: that's the whole personality.
+            Full-stack dev + blockchain engineer shipping AI and Web3 stuff that actually works, no cap. Top 2 out of 5,000+ devs at Stellar, now locked in on TapPay. Just getting started fr.
           </p>
 
           {/* Work Experience Section */}
-          <h2
-            className="t-heading mt-8"
-            style={displayStyle}
-          >
-            The grind
-          </h2>
-
-          <ShowMore className="mt-4" listClassName="flex flex-col gap-5" noun="roles">
+          <ShowMore className="mt-12" heading={<h2 className="t-heading" style={displayStyle}>The grind</h2>} listClassName="flex flex-col gap-5" noun="roles">
             {workExperience.map((exp, index) => (
               <div key={index} className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -101,19 +94,12 @@ const AboutPreview = () => {
           </ShowMore>
 
           {/* Founded / built */}
-          <div className="mt-8">
+          <div className="mt-12">
             <FoundedSection />
           </div>
 
           {/* Achievements Section */}
-          <h2
-            className="t-heading mt-8"
-            style={displayStyle}
-          >
-            Big W's
-          </h2>
-
-          <ShowMore className="mt-4" listClassName="flex flex-col gap-5" noun="wins">
+          <ShowMore className="mt-12" heading={<h2 className="t-heading" style={displayStyle}>Big W's</h2>} listClassName="flex flex-col gap-5" noun="wins">
             {achievements.map((item, index) => {
               const Icon = item.icon;
               return (
