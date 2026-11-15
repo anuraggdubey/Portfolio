@@ -1,7 +1,7 @@
 import { ExternalLink, FileText, Github, Linkedin, Mail, MapPin, Twitter } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import mainPic from '../../../ss/Mainpic.jpeg';
+import mainPic from '../../../ss/avatar.png';
 
 const socials = [
   { label: 'Github', href: 'https://github.com/anuraggdubey', icon: Github },
