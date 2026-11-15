@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Moon, SunMedium } from 'lucide-react';
 
 const ThemeToggle = () => {
@@ -14,9 +14,17 @@ const ThemeToggle = () => {
 
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
+  const firstRender = useRef(true);
 
   useEffect(() => {
     const root = document.documentElement;
+    // Cross-fade colours on toggle (not on first paint) so the switch feels smooth.
+    if (!firstRender.current) {
+      root.classList.add('theme-transition');
+      window.setTimeout(() => root.classList.remove('theme-transition'), 500);
+    }
+    firstRender.current = false;
+
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
     localStorage.setItem('theme', theme);
@@ -25,10 +33,10 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
       aria-label="Toggle theme"
     >
-      {theme === 'dark' ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {theme === 'dark' ? <SunMedium className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
     </button>
   );
 };

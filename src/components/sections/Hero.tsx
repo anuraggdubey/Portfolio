@@ -16,7 +16,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="section-padding relative overflow-hidden !pb-2 !pt-8 sm:!pb-3 md:!pt-28"
+      className="section-padding relative overflow-hidden !pb-2 !pt-10 sm:!pb-3 md:!pt-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -63,6 +63,14 @@ const Hero = () => {
         <p className="t-sub mt-5">
           Into code & sports. Turning Web2 and Web3 ideas into products people actually use, no cap.
         </p>
+
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-[11px] font-medium text-foreground/80">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
+          </span>
+          currently cooking TapPay
+        </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground sm:text-[14px]">
           <MapPin className="h-3.5 w-3.5" />

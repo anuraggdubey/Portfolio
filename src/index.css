@@ -6,10 +6,10 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 40 20% 98%;
     --foreground: 0 0% 9%;
 
-    --card: 0 0% 100%;
+    --card: 40 20% 99.5%;
     --card-foreground: 0 0% 9%;
 
     --popover: 0 0% 100%;
@@ -35,7 +35,9 @@
 
     --border: 0 0% 89%;
     --input: 0 0% 91%;
-    --ring: 0 0% 12%;
+    --ring: 243 75% 59%;
+
+    --brand: 243 75% 59%;
 
     --radius: 1rem;
 
@@ -62,10 +64,10 @@
   }
 
   .dark {
-    --background: 0 0% 4%;
+    --background: 240 6% 4%;
     --foreground: 0 0% 90%;
 
-    --card: 0 0% 7%;
+    --card: 240 5% 7%;
     --card-foreground: 0 0% 90%;
 
     --popover: 0 0% 7%;
@@ -74,10 +76,10 @@
     --primary: 0 0% 92%;
     --primary-foreground: 0 0% 4%;
 
-    --secondary: 0 0% 12%;
+    --secondary: 240 4% 12%;
     --secondary-foreground: 0 0% 85%;
 
-    --muted: 0 0% 11%;
+    --muted: 240 4% 11%;
     --muted-foreground: 0 0% 55%;
 
     --accent: 0 0% 80%;
@@ -89,9 +91,11 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 16%;
+    --border: 240 4% 16%;
     --input: 0 0% 14%;
-    --ring: 0 0% 80%;
+    --ring: 238 90% 74%;
+
+    --brand: 238 90% 74%;
 
     --gradient-hero: none;
     --gradient-card: none;
@@ -155,8 +159,14 @@
   }
 
   ::selection {
-    background: hsl(var(--foreground) / 0.12);
+    background: hsl(var(--brand) / 0.25);
     color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand) / 0.7);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::-webkit-scrollbar {
@@ -210,12 +220,12 @@
   }
 
   .section-kicker {
-    @apply inline-flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.25em] text-muted-foreground;
+    @apply inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-brand;
   }
 
   .section-kicker::before {
     content: '';
-    @apply h-px w-10 bg-border;
+    @apply h-1.5 w-1.5 rounded-full bg-brand;
   }
 
   .surface-outline {
@@ -373,34 +383,32 @@
 
 .light-ray {
   position: fixed;
-  top: -20%;
-  left: -15%;
-  width: 60vw;
-  height: 80vh;
+  top: -25vh;
+  left: 50%;
+  width: min(900px, 120vw);
+  height: 70vh;
+  transform: translateX(-50%);
   pointer-events: none;
   z-index: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  background: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, hsl(var(--brand) / 0.13), transparent 70%);
+  filter: blur(30px);
 }
 
 .dark .light-ray {
-  opacity: 0.4;
-  background:
-    radial-gradient(
-      ellipse 50% 60% at 15% 20%,
-      rgba(255, 255, 255, 0.04),
-      transparent 60%
-    );
-  filter: blur(40px);
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, hsl(var(--brand) / 0.16), transparent 70%);
 }
 
-.light-ray::after {
-  content: none;
-}
-
-.dark .light-ray::after {
-  content: none;
+/* Smooth light/dark cross-fade, only while toggling */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

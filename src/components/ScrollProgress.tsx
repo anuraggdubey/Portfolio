@@ -19,7 +19,7 @@ const ScrollProgress = () => {
 
   return (
     <motion.div
-      className="fixed inset-x-0 top-0 z-[9990] h-px origin-left bg-foreground/30"
+      className="fixed inset-x-0 top-0 z-[9990] h-[2px] origin-left bg-brand/70"
       style={{ scaleX }}
     />
   );

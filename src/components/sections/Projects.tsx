@@ -28,7 +28,7 @@ const projects: Project[] = [
     id: 11,
     title: 'TapPay',
     description:
-      'Multi-chain phone-to-phone contactless payments. Tap two phones over NFC or send to an @username, with no seed phrases (passkey onboarding) and non-custodial keys kept on-device. Smart contracts are live on mainnet, and I am still actively building it.',
+      'Contactless crypto payments. Tap two phones over NFC or send to an @username and it settles on-chain in about a second. No seed phrases, and your keys never leave your phone. Live on Monad mainnet, and I am still building it.',
     tech: ['React Native', 'TypeScript', 'Solidity', 'NFC', 'Stablecoins', 'Supabase'],
     categories: ['Web3', 'FinTech'],
     status: '🚀 Actively building',
@@ -337,7 +337,7 @@ const Projects = () => {
           transition={{ duration: 0.6 }}
         >
           {/* Header */}
-          <div className="section-kicker">Projects</div>
+          <div className="section-kicker">My stuff</div>
           <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
               <h2

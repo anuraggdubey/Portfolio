@@ -79,7 +79,7 @@ const Contact = () => {
             Wanna talk or wanna cook? Got an idea, a collab, or just here to say hey? My DMs are open, I'm all yours.
           </p>
           <p className="t-sub mt-2 max-w-md">
-            Real talk: I'm mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a> and <a href="https://t.me/anuraggdubey" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">Telegram</a>. Slide in there for the fastest reply.
+            Real talk: I'm mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a>. Slide in there for the fastest reply.
           </p>
         </motion.div>
 

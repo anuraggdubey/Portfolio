@@ -110,10 +110,10 @@ export const siteRoutes = [
     name: "Contact",
     title: "Contact Anurag Dubey | Let's Cook",
     description:
-      "Contact Anurag Dubey for collaborations, ideas or just a hey. Mostly available on X (Twitter) and Telegram.",
+      "Contact Anurag Dubey for collaborations, ideas or just a hey. Mostly available on X (Twitter).",
     heading: "Contact Anurag Dubey",
     summary:
-      "Get in touch with Anurag Dubey. Mostly available on X (Twitter) and Telegram, also on LinkedIn, GitHub and email.",
+      "Get in touch with Anurag Dubey. Mostly available on X (Twitter), also on Telegram, LinkedIn, GitHub and email.",
     changefreq: "monthly",
     priority: 0.7
   }

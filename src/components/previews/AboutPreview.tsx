@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { achievements } from '@/data/achievements';
 import FoundedSection from '@/components/FoundedSection';
+import ShowMore from '@/components/ShowMore';
 
 import stellarImg from '../../../ss/stellar.png';
 import rumiImg from '../../../ss/rumi.png';
@@ -52,11 +53,11 @@ const AboutPreview = () => {
             className="t-heading"
             style={displayStyle}
           >
-            About
+            The lore
           </h2>
 
           <p className="t-sub mt-2 text-left">
-            Building AI and Web3 products that solve real problems. Full-stack dev, blockchain engineer and open-source contributor. Top 2 out of 5,000+ devs in the Stellar Developers Program, and ₹60K earned just for building. Into fintech, automation and turning ideas into things people actually use.
+            Full-stack dev, blockchain engineer and open-source contributor. I build AI and Web3 stuff that actually solves real problems, not just vibes. Placed top 2 out of 5,000+ devs in the Stellar Developers Program and earned ₹60K just for building. Now I'm locked in on TapPay, my own payments app, and honestly I'm just getting started. Fintech, automation, shipping fast: that's the whole personality.
           </p>
 
           {/* Work Experience Section */}
@@ -64,10 +65,10 @@ const AboutPreview = () => {
             className="t-heading mt-8"
             style={displayStyle}
           >
-            Work Experience
+            The grind
           </h2>
 
-          <div className="mt-4 flex flex-col gap-5">
+          <ShowMore className="mt-4" listClassName="flex flex-col gap-5" noun="roles">
             {workExperience.map((exp, index) => (
               <div key={index} className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -97,7 +98,7 @@ const AboutPreview = () => {
                 </div>
               </div>
             ))}
-          </div>
+          </ShowMore>
 
           {/* Founded / built */}
           <div className="mt-8">
@@ -109,10 +110,10 @@ const AboutPreview = () => {
             className="t-heading mt-8"
             style={displayStyle}
           >
-            Wins
+            Big W's
           </h2>
 
-          <div className="mt-4 flex flex-col gap-5">
+          <ShowMore className="mt-4" listClassName="flex flex-col gap-5" noun="wins">
             {achievements.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -160,7 +161,7 @@ const AboutPreview = () => {
                 </div>
               );
             })}
-          </div>
+          </ShowMore>
         </motion.div>
       </div>
     </section>

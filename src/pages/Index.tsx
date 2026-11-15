@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/sections/Hero';
@@ -42,14 +43,18 @@ const Index = () => {
       />
       <ScrollProgress />
       <Navbar />
-      <main>
+      <motion.main
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
         <Hero />
         <AboutPreview />
         <SkillsPreview />
         <ProjectsPreview />
         <ClicksPreview />
         <ContactPreview />
-      </main>
+      </motion.main>
       <Footer />
     </>
   );

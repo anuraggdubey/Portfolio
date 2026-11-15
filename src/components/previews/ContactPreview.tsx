@@ -39,7 +39,7 @@ const ContactPreview = () => {
             Wanna talk or wanna cook? Drop an idea, a collab, or just a hey. I'm all yours.
           </p>
           <p className="t-sub mx-auto mt-1 max-w-sm">
-            Mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a> and <a href="https://t.me/anuraggdubey" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">Telegram</a>.
+            Mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a>.
           </p>
 
           {/* Social icons */}

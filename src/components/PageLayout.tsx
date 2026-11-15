@@ -1,6 +1,7 @@
 import { useEffect, ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { motion } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './Navbar';
 import Footer from './sections/Footer';
@@ -38,9 +39,14 @@ const PageLayout = ({ children }: { children: ReactNode }) => {
     <>
       <ScrollProgress />
       <Navbar />
-      <main className="pt-4">
+      <motion.main
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="pt-4"
+      >
         {/* Back button */}
-        <div className="section-padding !py-0 !pt-6 md:!pt-24">
+        <div className="section-padding !py-0 !pt-6 md:!pt-12">
           <button
             onClick={() => navigate('/')}
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[10px] font-medium text-muted-foreground backdrop-blur transition-colors hover:border-foreground/20 hover:text-foreground sm:text-[11px]"
@@ -50,7 +56,7 @@ const PageLayout = ({ children }: { children: ReactNode }) => {
           </button>
         </div>
         {children}
-      </main>
+      </motion.main>
       <Footer />
     </>
   );

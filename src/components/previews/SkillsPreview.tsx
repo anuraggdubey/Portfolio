@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import ShowMore from '@/components/ShowMore';
 import {
   siBun,
   siDocker,
@@ -178,19 +179,19 @@ const SkillsPreview = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="section-kicker">Technologies</div>
+          <div className="section-kicker">Stack</div>
           <h2
             className="t-heading mt-1.5"
             style={displayStyle}
           >
-            The toolkit
+            The loadout
           </h2>
           <p className="t-sub mt-1">
-            What I reach for when building across web, mobile, AI and blockchain.
+            The stack I reach for when I'm building. Web, mobile, AI and chain.
           </p>
         </motion.div>
 
-        <div className="mt-5 space-y-5 sm:mt-6">
+        <ShowMore className="mt-5 sm:mt-6" listClassName="space-y-5" noun="stacks">
           {categories.map((cat, catIdx) => (
             <motion.div
               key={cat.label}
@@ -211,7 +212,7 @@ const SkillsPreview = () => {
               </div>
             </motion.div>
           ))}
-        </div>
+        </ShowMore>
       </div>
     </section>
   );

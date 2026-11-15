@@ -3,6 +3,7 @@ import { ArrowRight, Award, BriefcaseBusiness, ExternalLink, GraduationCap, Trop
 import { motion, useInView } from 'framer-motion';
 import { achievements, type AchievementItem } from '@/data/achievements';
 import FoundedSection from '@/components/FoundedSection';
+import ShowMore from '@/components/ShowMore';
 
 import mumbaiUniImg from '../../../ss/mumbai uni.png';
 import rumiImg from '../../../ss/rumi.png';
@@ -187,7 +188,7 @@ const EducationSection = ({ items }: { items: EducationEntry[] }) => (
     transition={{ duration: 0.4 }}
     className="mt-12"
   >
-    <SectionTitle icon={GraduationCap} title="Education" />
+    <SectionTitle icon={GraduationCap} title="School arc" />
     <div className="mt-5 space-y-5">
       {items.map((item, index) => (
         <motion.div
@@ -226,8 +227,8 @@ const ExperienceSection = ({ items }: { items: ExperienceEntry[] }) => (
     transition={{ duration: 0.4 }}
     className="mt-14"
   >
-    <SectionTitle icon={BriefcaseBusiness} title="Experience" />
-    <div className="mt-5 space-y-6">
+    <SectionTitle icon={BriefcaseBusiness} title="The grind" />
+    <ShowMore className="mt-5" listClassName="space-y-6" noun="roles" restGap="pt-6">
       {items.map((item, index) => (
         <motion.div
           key={`${item.role}-${item.year}`}
@@ -253,7 +254,7 @@ const ExperienceSection = ({ items }: { items: ExperienceEntry[] }) => (
           </div>
         </motion.div>
       ))}
-    </div>
+    </ShowMore>
   </motion.section>
 );
 
@@ -265,8 +266,8 @@ const HackathonsSection = ({ items }: { items: HackathonEntry[] }) => (
     transition={{ duration: 0.4 }}
     className="mt-14"
   >
-    <SectionTitle icon={Trophy} title="Hackathons" />
-    <div className="mt-5 space-y-6">
+    <SectionTitle icon={Trophy} title="Hackathon arcs" />
+    <ShowMore className="mt-5" listClassName="space-y-6" noun="arcs" restGap="pt-6">
       {items.map((item, index) => (
         <motion.div
           key={item.title}
@@ -302,7 +303,7 @@ const HackathonsSection = ({ items }: { items: HackathonEntry[] }) => (
           </div>
         </motion.div>
       ))}
-    </div>
+    </ShowMore>
   </motion.section>
 );
 
@@ -314,8 +315,8 @@ const AchievementsSection = ({ items }: { items: AchievementItem[] }) => (
     transition={{ duration: 0.4 }}
     className="mt-14"
   >
-    <SectionTitle icon={Award} title="Wins" />
-    <div className="mt-5 flex flex-col gap-5">
+    <SectionTitle icon={Award} title="Big W's" />
+    <ShowMore className="mt-5" listClassName="flex flex-col gap-5" noun="wins" restGap="pt-5">
       {items.map((item, index) => {
         const Icon = item.icon;
         return (
@@ -371,7 +372,7 @@ const AchievementsSection = ({ items }: { items: AchievementItem[] }) => (
           </motion.div>
         );
       })}
-    </div>
+    </ShowMore>
   </motion.section>
 );
 
@@ -388,7 +389,7 @@ const About = () => {
         transition={{ duration: 0.45 }}
         className="relative"
       >
-        <div className="section-kicker">About</div>
+        <div className="section-kicker">The lore</div>
 
         <div className="mt-4">
           <h2
