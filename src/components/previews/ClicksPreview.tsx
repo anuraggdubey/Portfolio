@@ -37,7 +37,7 @@ const ClicksPreview = () => {
             Designs, vibes and visuals saved from my Pinterest boards. Aesthetic fr.
           </p>
 
-          {/* Pin grid — 3 columns on desktop, 2 on mobile */}
+          {/* Pin grid — 3 columns x 2 rows from sm up, 2 x 2 (4 pins) on phones */}
           <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
             {previewPins.map((pin, i) => (
               <motion.a
@@ -48,7 +48,7 @@ const ClicksPreview = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="pin-card group relative aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-card/80 shadow-sm backdrop-blur-sm transition-all duration-400"
+                className={`pin-card group relative aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-card/80 shadow-sm backdrop-blur-sm transition-all duration-400 ${i >= 4 ? 'hidden sm:block' : ''}`}
               >
                 {/* Pin image */}
                 <img
