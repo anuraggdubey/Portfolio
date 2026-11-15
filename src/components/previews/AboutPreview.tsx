@@ -61,7 +61,9 @@ const AboutPreview = () => {
           </p>
 
           {/* Work Experience Section */}
-          <ShowMore className="mt-12" heading={<h2 className="t-heading" style={displayStyle}>The grind</h2>} listClassName="flex flex-col gap-5" noun="roles">
+          <div className="mt-12">
+            <h2 className="t-heading" style={displayStyle}>The grind</h2>
+            <div className="mt-4 flex flex-col gap-5">
             {workExperience.map((exp, index) => (
               <div key={index} className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -91,7 +93,8 @@ const AboutPreview = () => {
                 </div>
               </div>
             ))}
-          </ShowMore>
+          </div>
+          </div>
 
           {/* Founded / built */}
           <div className="mt-12">
