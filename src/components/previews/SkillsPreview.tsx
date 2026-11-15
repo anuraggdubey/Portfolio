@@ -168,7 +168,7 @@ const Chip = ({ tech }: { tech: Tech }) => {
 const SkillsPreview = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
-  const displayStyle = { fontFamily: "'Space Grotesk', var(--font-display)" };
+  const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
     <section id="skills" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
@@ -180,12 +180,12 @@ const SkillsPreview = () => {
         >
           <div className="section-kicker">Technologies</div>
           <h2
-            className="mt-1.5 text-[14px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[15px]"
+            className="t-heading mt-1.5"
             style={displayStyle}
           >
             The toolkit
           </h2>
-          <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground sm:text-[11px]">
+          <p className="t-sub mt-1">
             What I reach for when building across web, mobile, AI and blockchain.
           </p>
         </motion.div>

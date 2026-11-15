@@ -120,7 +120,7 @@ const itemMotion = {
   transition: { duration: 0.35 },
 };
 
-const displayStyle = { fontFamily: "'Space Grotesk', var(--font-display)" };
+const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
 const SectionTitle = ({
   icon: Icon,
@@ -131,12 +131,12 @@ const SectionTitle = ({
 }) => (
   <div className="flex items-center gap-1.5">
     <h3
-      className="text-[15px] font-semibold leading-5 tracking-[-0.04em] text-foreground sm:text-[16px]"
+      className="t-heading"
       style={displayStyle}
     >
       {title}
     </h3>
-    <Icon className="h-3.5 w-3.5 text-foreground/72" />
+    <Icon className="h-4 w-4 text-foreground/60" />
   </div>
 );
 
@@ -392,12 +392,12 @@ const About = () => {
 
         <div className="mt-4">
           <h2
-            className="text-[15px] font-semibold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+            className="t-heading"
             style={displayStyle}
           >
             Hey, Anurag here.
           </h2>
-          <p className="mt-2 text-justify text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
+          <p className="t-sub mt-2 text-justify">
             I'm a Web2 & Web3 dev building clean, dependable stuff across payments, AI and blockchain. Turning ideas into real products people actually use is what I live for. When I'm not building, I'm watching shows or playing sports. Right now I'm locked in on tech and open source. Wanna talk work, or anything else? Hit me up.
           </p>
           <a
@@ -413,10 +413,7 @@ const About = () => {
         <EducationSection items={education} />
         <ExperienceSection items={experience} />
         <div className="mt-14">
-          <FoundedSection
-            titleClassName="text-[15px] font-semibold leading-5 tracking-[-0.04em] text-foreground sm:text-[16px]"
-            titleStyle={displayStyle}
-          />
+          <FoundedSection />
         </div>
         <AchievementsSection items={achievements} />
         <HackathonsSection items={hackathons} />

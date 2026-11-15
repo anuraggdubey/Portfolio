@@ -37,7 +37,7 @@ const workExperience = [
 const AboutPreview = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
-  const displayStyle = { fontFamily: "'Space Grotesk', var(--font-display)" };
+  const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
     <section id="about" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
@@ -49,19 +49,19 @@ const AboutPreview = () => {
         >
           {/* About Section */}
           <h2
-            className="text-[20px] font-bold text-foreground sm:text-[24px]"
+            className="t-heading"
             style={displayStyle}
           >
             About
           </h2>
 
-          <p className="mt-2 text-left text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]">
+          <p className="t-sub mt-2 text-left">
             Building AI and Web3 products that solve real problems. Full-stack dev, blockchain engineer and open-source contributor. Top 2 out of 5,000+ devs in the Stellar Developers Program, and ₹60K earned just for building. Into fintech, automation and turning ideas into things people actually use.
           </p>
 
           {/* Work Experience Section */}
           <h2
-            className="mt-8 text-[20px] font-bold text-foreground sm:text-[24px]"
+            className="t-heading mt-8"
             style={displayStyle}
           >
             Work Experience
@@ -101,15 +101,12 @@ const AboutPreview = () => {
 
           {/* Founded / built */}
           <div className="mt-8">
-            <FoundedSection
-              titleClassName="text-[20px] font-bold text-foreground sm:text-[24px]"
-              titleStyle={displayStyle}
-            />
+            <FoundedSection />
           </div>
 
           {/* Achievements Section */}
           <h2
-            className="mt-8 text-[20px] font-bold text-foreground sm:text-[24px]"
+            className="t-heading mt-8"
             style={displayStyle}
           >
             Wins

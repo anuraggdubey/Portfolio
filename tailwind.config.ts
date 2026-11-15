@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Manrope', 'sans-serif'],
+        display: ['Bricolage Grotesque', 'Manrope', 'sans-serif'],
         body: ['Manrope', 'sans-serif'],
         mono: ['IBM Plex Mono', 'monospace'],
       },

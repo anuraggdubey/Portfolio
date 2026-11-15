@@ -198,7 +198,7 @@ const ProjectCard = ({
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const displayStyle = {
-    fontFamily: "'Space Grotesk', var(--font-display)",
+    fontFamily: "'Bricolage Grotesque', var(--font-display)",
   };
 
   return (
@@ -318,7 +318,7 @@ const Projects = () => {
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const [filter, setFilter] = useState('All');
   const displayStyle = {
-    fontFamily: "'Space Grotesk', var(--font-display)",
+    fontFamily: "'Bricolage Grotesque', var(--font-display)",
   };
 
   const filteredProjects =
@@ -341,12 +341,12 @@ const Projects = () => {
           <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
               <h2
-                className="text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+                className="t-heading"
                 style={displayStyle}
               >
                 Stuff I've shipped
               </h2>
-              <p className="mt-2 max-w-2xl text-[11px] leading-6 text-muted-foreground sm:text-[12px]">
+              <p className="t-sub mt-2 max-w-2xl">
                 AI agents, on-chain apps, payments and more. All shipped, zero vaporware.
               </p>
             </div>

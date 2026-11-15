@@ -2,11 +2,13 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Github, Linkedin, Twitter, Instagram, Mail } from 'lucide-react';
+import { TelegramIcon } from '@/components/SocialIcons';
 
 const socials = [
   { icon: Github, href: 'https://github.com/anuraggdubey', label: 'GitHub' },
   { icon: Linkedin, href: 'https://in.linkedin.com/in/anurag-dubey-407435349', label: 'LinkedIn' },
   { icon: Twitter, href: 'https://x.com/anuraggdubeyy', label: 'X' },
+  { icon: TelegramIcon, href: 'https://t.me/anuraggdubey', label: 'Telegram' },
   { icon: Instagram, href: 'https://instagram.com/anuragdubeyyyy', label: 'Instagram' },
   { icon: Mail, href: 'mailto:dubeyanurag3925@gmail.com', label: 'Email' },
 ];
@@ -15,7 +17,7 @@ const ContactPreview = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const navigate = useNavigate();
-  const displayStyle = { fontFamily: "'Space Grotesk', var(--font-display)" };
+  const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden !py-3 sm:!py-4 md:!py-5">
@@ -28,13 +30,16 @@ const ContactPreview = () => {
         >
           <div className="section-kicker justify-center">Hit me up</div>
           <h2
-            className="mt-2 text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+            className="t-heading mt-2"
             style={displayStyle}
           >
-            Let's cook something meaningful
+            Let's cook.
           </h2>
-          <p className="mx-auto mt-1.5 max-w-sm text-[10px] leading-relaxed text-muted-foreground sm:text-[11px]">
-            Got an idea? Wanna collab? Or just say hey? I'm all yours.
+          <p className="t-sub mx-auto mt-1.5 max-w-sm">
+            Wanna talk or wanna cook? Drop an idea, a collab, or just a hey. I'm all yours.
+          </p>
+          <p className="t-sub mx-auto mt-1 max-w-sm">
+            Mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a> and <a href="https://t.me/anuraggdubey" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">Telegram</a>.
           </p>
 
           {/* Social icons */}

@@ -6,7 +6,7 @@ const founded = [
   {
     name: 'TapPay',
     tag: 'Founder · 4 months deep',
-    vibe: 'tap phones, money moves. no seed phrases, no cap.',
+    vibe: 'tap phones, money moves. no cap.',
     desc: 'Multi-chain contactless payments. Tap two phones over NFC or hit an @username and it settles on-chain in about a second. I started it, I built it, and I am still shipping it.',
     status: 'Still cooking',
     live: 'https://tapxpay.vercel.app/',
@@ -14,16 +14,12 @@ const founded = [
   },
 ];
 
-const FoundedSection = ({ titleClassName, titleStyle }: { titleClassName: string; titleStyle?: React.CSSProperties }) => (
+const FoundedSection = () => (
   <div>
-    <h2 className={titleClassName} style={titleStyle}>
-      Things I've built & founded
-    </h2>
-    <p className="mt-1 text-[12px] text-muted-foreground sm:text-[13px]">
-      Not just a job. These are mine, and I'm still on them.
-    </p>
+    <h2 className="t-heading">Things I've built & founded</h2>
+    <p className="t-sub mt-1">Not just a job. These are mine, and I'm still on them.</p>
 
-    <div className="mt-6 flex flex-col gap-8">
+    <div className="mt-4 flex flex-col gap-5">
       {founded.map((item) => (
         <motion.article
           key={item.name}
@@ -31,13 +27,15 @@ const FoundedSection = ({ titleClassName, titleStyle }: { titleClassName: string
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-start gap-5"
+          className="flex items-start gap-4"
         >
-          <TapPayLogo className="h-16 w-16 shrink-0 text-foreground sm:h-20 sm:w-20" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center text-foreground sm:h-14 sm:w-14">
+            <TapPayLogo className="h-7 w-7 sm:h-8 sm:w-8" />
+          </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-[16px] font-semibold text-foreground sm:text-[18px]">{item.name}</h3>
+              <h3 className="text-[15px] font-semibold text-foreground sm:text-[16px]">{item.name}</h3>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -46,12 +44,12 @@ const FoundedSection = ({ titleClassName, titleStyle }: { titleClassName: string
                 {item.status}
               </span>
             </div>
-            <p className="mt-0.5 text-[12px] font-medium text-foreground/80 sm:text-[13px]">
+            <p className="text-[13px] text-foreground/80 sm:text-[14px]">
               {item.tag} · <span className="italic text-muted-foreground">{item.vibe}</span>
             </p>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">{item.desc}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground sm:text-[13px]">{item.desc}</p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4">
+            <div className="mt-2.5 flex flex-wrap items-center gap-4">
               <a
                 href={item.live}
                 target="_blank"

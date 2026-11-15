@@ -61,3 +61,17 @@ Thumbs.db
 # Gemini
 .gemini/
 
+
+# Claude Code local state
+.claude/
+
+# Tooling caches / local artifacts
+*.tsbuildinfo
+.eslintcache
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*
+.playwright/
+.playwright-mcp/
+.vercel
+.firecrawl/
+*.pem

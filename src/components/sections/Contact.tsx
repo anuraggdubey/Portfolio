@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Github, Linkedin, Twitter, Instagram, Mail, Send, MapPin } from 'lucide-react';
+import { TelegramIcon } from '@/components/SocialIcons';
 
 const socials = [
   { icon: Github, href: 'https://github.com/anuraggdubey', label: 'GitHub', color: 'hover:text-foreground' },
   { icon: Linkedin, href: 'https://in.linkedin.com/in/anurag-dubey-407435349', label: 'LinkedIn', color: 'hover:text-[#0A66C2]' },
   { icon: Twitter, href: 'https://x.com/anuraggdubeyy', label: 'X / Twitter', color: 'hover:text-foreground' },
+  { icon: TelegramIcon, href: 'https://t.me/anuraggdubey', label: 'Telegram', color: 'hover:text-[#26A5E4]' },
   { icon: Instagram, href: 'https://instagram.com/anuragdubeyyyy', label: 'Instagram', color: 'hover:text-[#E4405F]' },
   { icon: Mail, href: 'mailto:dubeyanurag3925@gmail.com', label: 'Email', color: 'hover:text-foreground' },
 ];
@@ -16,7 +18,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const displayStyle = { fontFamily: "'Space Grotesk', var(--font-display)" };
+  const displayStyle = { fontFamily: "'Bricolage Grotesque', var(--font-display)" };
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -68,13 +70,16 @@ const Contact = () => {
           {/* Header */}
           <div className="section-kicker">Hit me up</div>
           <h2
-            className="mt-2 text-[15px] font-bold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+            className="t-heading mt-2"
             style={displayStyle}
           >
-            Let's cook something meaningful
+            Let's cook.
           </h2>
-          <p className="mt-1.5 max-w-md text-[11px] leading-relaxed text-muted-foreground sm:text-[12px]">
-            Got an idea? Wanna collab? Or just here to say hey? My DMs are open, I'm all yours.
+          <p className="t-sub mt-1.5 max-w-md">
+            Wanna talk or wanna cook? Got an idea, a collab, or just here to say hey? My DMs are open, I'm all yours.
+          </p>
+          <p className="t-sub mt-2 max-w-md">
+            Real talk: I'm mostly on <a href="https://x.com/anuraggdubeyy" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">X (Twitter)</a> and <a href="https://t.me/anuraggdubey" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">Telegram</a>. Slide in there for the fastest reply.
           </p>
         </motion.div>
 

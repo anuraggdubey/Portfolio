@@ -12,7 +12,7 @@ const ClicksPreview = () => {
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const navigate = useNavigate();
   const displayStyle = {
-    fontFamily: "'Space Grotesk', var(--font-display)",
+    fontFamily: "'Bricolage Grotesque', var(--font-display)",
   };
 
   return (
@@ -28,12 +28,12 @@ const ClicksPreview = () => {
         >
           <div className="section-kicker">My Clicks</div>
           <h2
-            className="mt-2 text-[15px] font-semibold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+            className="t-heading mt-2"
             style={displayStyle}
           >
             Pins I'm lowkey obsessed with
           </h2>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground sm:text-[12px]">
+          <p className="t-sub mt-1.5">
             Designs, vibes and visuals saved from my Pinterest boards. Aesthetic fr.
           </p>
 

@@ -33,10 +33,10 @@ const Hero = () => {
           />
 
           <div className="min-w-0 pt-1 sm:pt-2">
-            <h1 className="font-sans text-[16px] font-semibold leading-5 tracking-normal text-foreground sm:text-[20px]">
+            <h1 className="t-heading">
               Anurag Dubey
             </h1>
-            <p className="mt-0.5 font-sans text-[16px] font-normal leading-5 text-muted-foreground">
+            <p className="t-sub mt-1">
               20 y/o Full-stack Developer (Web2 & Web3)
             </p>
 
@@ -60,11 +60,11 @@ const Hero = () => {
           </div>
         </div>
 
-        <p className="mt-5 font-sans text-[16px] font-normal leading-6 tracking-normal text-muted-foreground">
+        <p className="t-sub mt-5">
           Into code & sports. Turning Web2 and Web3 ideas into products people actually use, no cap.
         </p>
 
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 font-sans text-[16px] text-muted-foreground">
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground sm:text-[14px]">
           <MapPin className="h-3.5 w-3.5" />
           Mumbai, India
           <span className="text-muted-foreground/50 text-[10px] mx-1">•</span>

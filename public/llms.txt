@@ -1,0 +1,25 @@
+# Anurag Dubey
+
+> Anurag Dubey (also written "Anurag") is a full-stack developer and blockchain engineer from Mumbai, India, and the founder of TapPay. This is his official personal website.
+
+Official site: https://www.anuragdubey.space
+GitHub: https://github.com/anuraggdubey
+X (Twitter): https://x.com/anuraggdubeyy
+LinkedIn: https://in.linkedin.com/in/anurag-dubey-407435349
+Instagram: https://instagram.com/anuragdubeyyyy
+Telegram: https://t.me/anuraggdubey
+
+## About
+- Full-stack developer, blockchain engineer and open-source contributor.
+- Founder of TapPay, a multi-chain contactless payments app (tap two phones over NFC or pay an @username). Website: https://tapxpay.vercel.app/ and repo: https://github.com/anuraggdubey/Tap-Pay
+- Top 2 of 5,000+ developers in the Stellar Developers Program (Feb 2026 to Aug 2026), earning ₹60K for projects built.
+- Winner at Syndicate by Maximor (global hackathon, track win) with Verity, and Socials prize at Monad Blitz Mumbai with TapPay.
+- Top 20 finalist at Build & Grow AI Hackathon 2.0 (Google GDG, NMIMS).
+- Studies Computer Science at Rizvi College, University of Mumbai.
+
+## Pages
+- [Home](https://www.anuragdubey.space/): overview, work experience, things built and founded, wins, toolkit
+- [About](https://www.anuragdubey.space/about): education, experience, hackathons, achievements
+- [Projects](https://www.anuragdubey.space/projects): TapPay, Verity, NovaDEX, Covenant, UrPilot, Execra, WorkingGent and more
+- [Clicks](https://www.anuragdubey.space/clicks): photography and Pinterest picks
+- [Contact](https://www.anuragdubey.space/contact): mostly available on X (Twitter) and Telegram

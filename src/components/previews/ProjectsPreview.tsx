@@ -96,7 +96,7 @@ const ProjectsPreview = () => {
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const navigate = useNavigate();
   const displayStyle = {
-    fontFamily: "'Space Grotesk', var(--font-display)",
+    fontFamily: "'Bricolage Grotesque', var(--font-display)",
   };
 
   return (
@@ -112,7 +112,7 @@ const ProjectsPreview = () => {
         >
           <div className="section-kicker">Projects</div>
           <h2
-            className="mt-2 text-[15px] font-semibold leading-5 tracking-[-0.03em] text-foreground sm:text-[16px]"
+            className="t-heading mt-2"
             style={displayStyle}
           >
             Stuff I've shipped

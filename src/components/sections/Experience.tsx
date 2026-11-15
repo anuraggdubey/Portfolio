@@ -98,7 +98,7 @@ const Experience = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="section-kicker">Experience</div>
-          <h2 className="mt-3 text-[15px] font-semibold tracking-tight text-foreground sm:text-[16px]">
+          <h2 className="t-heading mt-3">
             Education & work
           </h2>
 

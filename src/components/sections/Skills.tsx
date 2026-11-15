@@ -64,7 +64,7 @@ const Skills = () => {
         >
           <div className="section-kicker">Skills</div>
 
-          <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground sm:mt-4 sm:text-3xl md:text-4xl lg:text-5xl">
+          <h2 className="t-heading mt-4">
             Technical strengths
           </h2>
 

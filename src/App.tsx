@@ -10,6 +10,7 @@ import ProjectsPage from "./pages/ProjectsPage.tsx";
 import ClicksPage from "./pages/ClicksPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import VisitorCounter from "@/components/VisitorCounter";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +18,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     {/* Top-right light ray — only visible in dark mode */}
     <div className="light-ray" aria-hidden="true" />
+    <VisitorCounter />
     <TooltipProvider>
       <Toaster />
       <Sonner />
