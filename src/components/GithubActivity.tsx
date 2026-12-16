@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import OpenSourcePrs from '@/components/OpenSourcePrs';
 
 const USERNAME = 'anuraggdubey';
 const CONTRIB_URL = `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`;
@@ -104,8 +105,6 @@ const GithubActivity = () => {
     return { cells, weeks, months, total, best, longest, active, since: startDate.getFullYear() };
   }, [days]);
 
-  if (failed && !days) return null; // nice-to-have: hide quietly if the API can't be reached
-
   return (
     <section id="github" className="section-padding relative !py-6 sm:!py-7 md:!py-8">
       <motion.div
@@ -114,90 +113,97 @@ const GithubActivity = () => {
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <div className="section-kicker">Receipts</div>
-            <h2 className="t-heading mt-2">GitHub activity</h2>
-          </div>
-          <a
-            href={`https://github.com/${USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            @{USERNAME}
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-        </div>
-
-        <p className="t-sub mt-1">
-          {graph ? (
-            <>
-              <span className="font-semibold text-foreground">{graph.total.toLocaleString()}</span> contributions and counting. The graph doesn't lie.
-            </>
-          ) : (
-            'Pulling the receipts...'
-          )}
-        </p>
-
-        {/* contribution graph */}
-        <div className="mt-5 overflow-x-auto pb-2 hide-scrollbar">
-          {graph ? (
-            <div className="min-w-[520px]">
-              <div className="relative mb-1.5 h-3">
-                {graph.months.map((m) => (
-                  <span
-                    key={`${m.label}-${m.col}`}
-                    className="absolute font-mono text-[9px] uppercase tracking-wider text-muted-foreground/70"
-                    style={{ left: `${(m.col / graph.weeks) * 100}%` }}
-                  >
-                    {m.label}
-                  </span>
-                ))}
+        {failed && !days ? (
+          <OpenSourcePrs className="" />
+        ) : (
+          <>
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <div className="section-kicker">Receipts</div>
+                <h2 className="t-heading mt-2">GitHub activity</h2>
               </div>
-              <div
-                className="grid gap-[3px]"
-                style={{
-                  gridTemplateColumns: `repeat(${graph.weeks}, minmax(0, 1fr))`,
-                  gridTemplateRows: 'repeat(7, auto)',
-                }}
+              <a
+                href={`https://github.com/${USERNAME}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                {graph.cells.map((c) => (
-                  <div
-                    key={c.date}
-                    title={`${c.count} contribution${c.count === 1 ? '' : 's'} on ${new Date(c.date + 'T00:00:00').toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}`}
-                    className="aspect-square rounded-[3px] transition-transform duration-150 hover:scale-150"
-                    style={{ gridColumn: c.col + 1, gridRow: c.row + 1, ...levelStyle(c.level) }}
-                  />
-                ))}
-              </div>
+                @{USERNAME}
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
-          ) : (
-            <div className="h-24 animate-pulse rounded-xl bg-foreground/[0.05]" />
-          )}
-        </div>
 
-        {graph && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-              <span>
-                <span className="text-foreground">{graph.active}</span> active days
-              </span>
-              <span>
-                <span className="text-foreground">{graph.longest}</span> day streak
-              </span>
-              <span>
-                <span className="text-foreground">{graph.best}</span> best day
-              </span>
+            <p className="t-sub mt-1">
+              {graph ? (
+                <>
+                  <span className="font-semibold text-foreground">{graph.total.toLocaleString()}</span> contributions and counting. The graph doesn't lie.
+                </>
+              ) : (
+                'Pulling the receipts...'
+              )}
+            </p>
+
+            {/* contribution graph */}
+            <div className="mt-5 overflow-x-auto pb-2 hide-scrollbar">
+              {graph ? (
+                <div className="min-w-[520px]">
+                  <div className="relative mb-1.5 h-3">
+                    {graph.months.map((m) => (
+                      <span
+                        key={`${m.label}-${m.col}`}
+                        className="absolute font-mono text-[9px] uppercase tracking-wider text-muted-foreground/70"
+                        style={{ left: `${(m.col / graph.weeks) * 100}%` }}
+                      >
+                        {m.label}
+                      </span>
+                    ))}
+                  </div>
+                  <div
+                    className="grid gap-[3px]"
+                    style={{
+                      gridTemplateColumns: `repeat(${graph.weeks}, minmax(0, 1fr))`,
+                      gridTemplateRows: 'repeat(7, auto)',
+                    }}
+                  >
+                    {graph.cells.map((c) => (
+                      <div
+                        key={c.date}
+                        title={`${c.count} contribution${c.count === 1 ? '' : 's'} on ${new Date(c.date + 'T00:00:00').toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}`}
+                        className="aspect-square rounded-[3px] transition-transform duration-150 hover:scale-150"
+                        style={{ gridColumn: c.col + 1, gridRow: c.row + 1, ...levelStyle(c.level) }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="h-24 animate-pulse rounded-xl bg-foreground/[0.05]" />
+              )}
             </div>
-            <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-              less
-              {[0, 1, 2, 3, 4].map((l) => (
-                <span key={l} className="h-2.5 w-2.5 rounded-[3px]" style={levelStyle(l)} />
-              ))}
-              more
-            </div>
-          </div>
+
+            {graph && (
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex gap-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <span>
+                    <span className="text-foreground">{graph.active}</span> active days
+                  </span>
+                  <span>
+                    <span className="text-foreground">{graph.longest}</span> day streak
+                  </span>
+                  <span>
+                    <span className="text-foreground">{graph.best}</span> best day
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                  less
+                  {[0, 1, 2, 3, 4].map((l) => (
+                    <span key={l} className="h-2.5 w-2.5 rounded-[3px]" style={levelStyle(l)} />
+                  ))}
+                  more
+                </div>
+              </div>
+            )}
+            <OpenSourcePrs />
+          </>
         )}
       </motion.div>
     </section>
