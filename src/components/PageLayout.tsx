@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Lenis from 'lenis';
+import ContourBand from './ContourBand';
 import Navbar from './Navbar';
 import Footer from './sections/Footer';
 import ScrollProgress from './ScrollProgress';
@@ -18,6 +19,7 @@ const PageLayout = ({ children }: { children: ReactNode }) => {
 
   // Lenis smooth scroll
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -47,6 +49,7 @@ const PageLayout = ({ children }: { children: ReactNode }) => {
       >
         {/* Back button */}
         <div className="section-padding !py-0 !pt-6 md:!pt-12">
+          <ContourBand compact />
           <button
             onClick={() => navigate('/')}
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[10px] font-medium text-muted-foreground backdrop-blur transition-colors hover:border-foreground/20 hover:text-foreground sm:text-[11px]"

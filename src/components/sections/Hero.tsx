@@ -1,6 +1,7 @@
 import { ExternalLink, FileText, Github, Linkedin, Mail, MapPin, Twitter } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import ContourBand from '../ContourBand';
 import mainPic from '../../../ss/avatar.png';
 
 const socials = [
@@ -24,7 +25,8 @@ const Hero = () => {
         transition={{ duration: 0.55 }}
         className="mx-auto w-full"
       >
-        <div className="flex items-start gap-6 sm:gap-8">
+        <ContourBand />
+        <div className="flex items-start gap-4 sm:gap-7">
           <img
             src={mainPic}
             alt="Anurag Dubey"
@@ -33,11 +35,11 @@ const Hero = () => {
           />
 
           <div className="min-w-0 pt-1 sm:pt-2">
-            <h1 className="t-heading">
+            <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
               Anurag Dubey
             </h1>
             <p className="t-sub mt-1">
-              20 y/o Full-stack Developer (Web2 & Web3)
+              Full-stack developer · Web2 & Web3
             </p>
 
             <div className="mt-3 flex flex-wrap gap-2">
@@ -54,14 +56,14 @@ const Hero = () => {
                 onClick={() => navigate('/contact')}
                 className="rounded-[6px] border border-foreground/75 bg-background px-2.5 py-1 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
               >
-                Hit me up
+                Contact
               </button>
             </div>
           </div>
         </div>
 
         <p className="t-sub mt-5">
-          Into code & sports. Turning Web2 and Web3 ideas into products people actually use, no cap.
+          I build Web2 and Web3 products in Mumbai. Outside of code, you’ll usually find me following sports.
         </p>
 
         <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-[11px] font-medium text-foreground/80">
@@ -69,7 +71,7 @@ const Hero = () => {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
           </span>
-          currently cooking TapPay
+          Building TapPay
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground sm:text-[14px]">
