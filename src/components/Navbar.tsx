@@ -7,11 +7,11 @@ type DockLink = { label: string; href: string; icon: LucideIcon };
 
 // Labels only show on hover/focus, so the dock stays icons-only.
 const links: DockLink[] = [
-  { label: 'Home base', href: '/', icon: Home },
-  { label: 'The lore', href: '/about', icon: UserRound },
-  { label: 'My stuff', href: '/projects', icon: FolderGit2 },
+  { label: 'Home', href: '/', icon: Home },
+  { label: 'About', href: '/about', icon: UserRound },
+  { label: 'Projects', href: '/projects', icon: FolderGit2 },
   { label: 'Clicks', href: '/clicks', icon: Camera },
-  { label: 'Hit me up', href: '/contact', icon: Send },
+  { label: 'Contact', href: '/contact', icon: Send },
 ];
 
 const Tip = ({ label }: { label: string }) => (
@@ -50,7 +50,7 @@ const Navbar = () => {
                 <motion.span
                   layoutId="dock-active"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  className="absolute inset-0 rounded-full bg-secondary"
+                  className="absolute inset-0 rounded-full bg-brand/10"
                 />
               )}
               <motion.span
@@ -58,7 +58,7 @@ const Navbar = () => {
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                 className={`relative transition-colors duration-200 ${
-                  active ? 'text-foreground' : 'text-muted-foreground group-hover/dock:text-foreground'
+                  active ? 'text-brand' : 'text-muted-foreground group-hover/dock:text-foreground'
                 }`}
               >
                 <Icon className="h-[18px] w-[18px]" />
@@ -73,7 +73,7 @@ const Navbar = () => {
 
         <div className="group/dock relative flex h-10 w-10 items-center justify-center">
           <ThemeToggle />
-          <Tip label="Vibe check" />
+          <Tip label="Toggle theme" />
         </div>
       </div>
     </motion.nav>

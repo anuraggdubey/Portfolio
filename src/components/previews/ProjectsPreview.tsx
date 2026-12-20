@@ -150,7 +150,7 @@ const ProjectsPreview = () => {
                       draggable={false}
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand/15 via-transparent to-brand/5 text-foreground">
+                    <div className="flex h-full w-full items-center justify-center bg-secondary text-foreground">
                       {project.title === 'TapPay' ? <TapPayLogo className="h-12 w-12" /> : <Github className="h-8 w-8 text-muted-foreground/60" />}
                     </div>
                   )}

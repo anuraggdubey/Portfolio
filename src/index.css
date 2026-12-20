@@ -35,9 +35,9 @@
 
     --border: 0 0% 89%;
     --input: 0 0% 91%;
-    --ring: 243 75% 59%;
+    --ring: 20 85% 38%;
 
-    --brand: 243 75% 59%;
+    --brand: 20 85% 38%;
 
     --radius: 1rem;
 
@@ -64,10 +64,10 @@
   }
 
   .dark {
-    --background: 240 6% 4%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 90%;
 
-    --card: 240 5% 7%;
+    --card: 0 0% 6%;
     --card-foreground: 0 0% 90%;
 
     --popover: 0 0% 7%;
@@ -76,10 +76,10 @@
     --primary: 0 0% 92%;
     --primary-foreground: 0 0% 4%;
 
-    --secondary: 240 4% 12%;
+    --secondary: 0 0% 12%;
     --secondary-foreground: 0 0% 85%;
 
-    --muted: 240 4% 11%;
+    --muted: 0 0% 11%;
     --muted-foreground: 0 0% 55%;
 
     --accent: 0 0% 80%;
@@ -91,11 +91,11 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 4% 16%;
+    --border: 0 0% 16%;
     --input: 0 0% 14%;
-    --ring: 238 90% 74%;
+    --ring: 25 100% 67%;
 
-    --brand: 238 90% 74%;
+    --brand: 25 100% 67%;
 
     --gradient-hero: none;
     --gradient-card: none;
@@ -216,7 +216,7 @@
   }
 
   .section-padding {
-    @apply mx-auto max-w-[640px] px-4 py-4 sm:px-6 sm:py-5 md:py-6;
+    @apply mx-auto max-w-[760px] px-5 py-6 sm:px-8 sm:py-8 md:py-10;
   }
 
   .section-kicker {
@@ -381,23 +381,6 @@
   }
 }
 
-.light-ray {
-  position: fixed;
-  top: -25vh;
-  left: 50%;
-  width: min(900px, 120vw);
-  height: 70vh;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 50% 50% at 50% 40%, hsl(var(--brand) / 0.13), transparent 70%);
-  filter: blur(30px);
-}
-
-.dark .light-ray {
-  background: radial-gradient(ellipse 50% 50% at 50% 40%, hsl(var(--brand) / 0.16), transparent 70%);
-}
-
 /* Smooth light/dark cross-fade, only while toggling */
 .theme-transition,
 .theme-transition *,
@@ -432,7 +415,7 @@
     font-family: var(--font-display);
     font-size: 1.25rem;
     line-height: 1.15;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.035em;
     color: hsl(var(--foreground));
   }
