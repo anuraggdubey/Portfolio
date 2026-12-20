@@ -63,36 +63,35 @@ const buildHead = (route) => {
   return lines.join("\n    ");
 };
 
-/** Plain-HTML copy of the page's key facts for crawlers that do not run JavaScript (many AI bots, link unfurlers). */
-const buildNoscript = (route) => {
+// React replaces this readable preview on mount. Keep links usable without JavaScript.
+const buildPreview = (route) => {
   const nav = siteRoutes
-    .map((r) => `<li><a href="${absoluteUrl(r.path)}">${esc(r.name === "Home" ? "Anurag Dubey" : `${r.name} | Anurag Dubey`)}</a></li>`)
-    .join("");
-  const socials = Object.entries(siteConfig.social)
-    .map(([name, href]) => `<li><a href="${href}" rel="me noopener">${esc(name)}</a></li>`)
-    .join("");
-  return `<noscript>
-      <main>
-        <h1>${esc(route.heading)}</h1>
-        <p>${esc(route.summary)}</p>
-        <p>${esc(siteConfig.siteName)} is a ${esc(siteConfig.jobTitle.toLowerCase())} based in ${esc(siteConfig.location.city)}, India.</p>
-        <nav><ul>${nav}</ul></nav>
-        <ul>${socials}</ul>
-      </main>
-    </noscript>`;
+    .map(({ path, name }) => `<a href="${path}">${esc(name)}</a>`)
+    .join(" · ");
+  return `<main class="section-padding">
+      <h1 class="t-heading">${esc(route.heading)}</h1>
+      <p class="t-sub mt-2">${esc(route.summary)}</p>
+      <nav class="mt-5" aria-label="Main">${nav}</nav>
+      <p class="mt-4"><a href="${siteConfig.social.github}">Anurag Dubey on GitHub</a> · <a href="${siteConfig.social.linkedin}">LinkedIn</a></p>
+    </main>`;
 };
 
 const renderRoutes = async () => {
   const template = await fs.readFile(path.join(distDir, "index.html"), "utf8");
   const headRe = /<!-- seo:start[\s\S]*?<!-- seo:end -->/;
-  if (!headRe.test(template) || !template.includes("<!-- seo:noscript -->")) {
-    throw new Error("index.html is missing the seo:start/seo:end/seo:noscript markers.");
+  if (!headRe.test(template) || !template.includes("<!-- seo:body -->")) {
+    throw new Error("index.html is missing the seo:start/seo:end/seo:body markers.");
   }
+
+  const missing = template
+    .replace(headRe, '<title>Page not found | Anurag Dubey</title><meta data-rh="true" name="robots" content="noindex" />')
+    .replace("<!-- seo:body -->", '<a href="/">Return to Anurag Dubey’s portfolio</a>');
+  await fs.writeFile(path.join(distDir, "404.html"), missing, "utf8");
 
   for (const route of siteRoutes) {
     const html = template
       .replace(headRe, buildHead(route))
-      .replace("<!-- seo:noscript -->", buildNoscript(route));
+      .replace("<!-- seo:body -->", buildPreview(route));
     const target =
       route.path === "/" ? path.join(distDir, "index.html") : path.join(distDir, route.path.slice(1), "index.html");
     await fs.mkdir(path.dirname(target), { recursive: true });
@@ -101,12 +100,10 @@ const renderRoutes = async () => {
 };
 
 const createSitemap = async () => {
-  const lastmodISO = new Date().toISOString();
   const links = siteRoutes.map((route) => ({
     url: route.path,
     changefreq: route.changefreq,
     priority: route.priority,
-    lastmodISO,
     ...(route.path === "/"
       ? { img: [{ url: absoluteUrl(siteConfig.image), title: siteConfig.imageAlt }] }
       : {})

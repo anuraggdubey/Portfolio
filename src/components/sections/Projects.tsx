@@ -340,12 +340,12 @@ const Projects = () => {
           <div className="section-kicker">My stuff</div>
           <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
-              <h2
+              <h1
                 className="t-heading"
                 style={displayStyle}
               >
-                Stuff I've shipped
-              </h2>
+                Projects by Anurag Dubey
+              </h1>
               <p className="t-sub mt-2 max-w-2xl">
                 AI agents, on-chain apps, payments and more. All shipped, zero vaporware.
               </p>

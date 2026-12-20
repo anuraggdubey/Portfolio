@@ -122,12 +122,12 @@ const MyClicks = () => {
           <div className="section-kicker">My Clicks</div>
           <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div>
-              <h2
+              <h1
                 className="t-heading"
                 style={displayStyle}
               >
-                Pins I'm lowkey obsessed with
-              </h2>
+                Pinterest picks by Anurag Dubey
+              </h1>
               <p className="t-sub mt-2 max-w-2xl">
                 Visuals, moods and references I've saved. Design inspo and everyday aesthetics, all vibes.
               </p>

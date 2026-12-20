@@ -69,12 +69,12 @@ const Contact = () => {
         >
           {/* Header */}
           <div className="section-kicker">Hit me up</div>
-          <h2
+          <h1
             className="t-heading mt-2"
             style={displayStyle}
           >
-            Let's cook.
-          </h2>
+            Contact Anurag Dubey
+          </h1>
           <p className="t-sub mt-1.5 max-w-md">
             Wanna talk or wanna cook? Got an idea, a collab, or just here to say hey? My DMs are open, I'm all yours.
           </p>

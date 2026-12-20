@@ -57,7 +57,7 @@ const AboutPreview = () => {
           </h2>
 
           <p className="t-sub mt-2 text-left">
-            Full-stack dev + blockchain engineer shipping AI and Web3 stuff that actually works, no cap. Top 2 out of 5,000+ devs at Stellar, now locked in on TapPay. Just getting started fr.
+            I placed in the top two of 5,000+ developers in the Stellar Developers Program. I also contribute to open-source projects including Jitsi Meet, Headlamp and HydraDB’s SelfGraph.
           </p>
 
           {/* Work Experience Section */}

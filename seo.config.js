@@ -56,7 +56,7 @@ export const siteConfig = {
 
 export const defaultTitle = "Anurag Dubey | Full-Stack Developer & Blockchain Engineer";
 export const defaultDescription =
-  "Anurag Dubey is a full-stack developer and blockchain engineer from Mumbai, India, and the founder of TapPay. Explore Anurag's projects, wins and experience.";
+  "Anurag Dubey is a full-stack developer, blockchain engineer and founder of TapPay in Mumbai. Explore his work on payments, AI and open-source software.";
 
 export const siteRoutes = [
   {
@@ -97,18 +97,18 @@ export const siteRoutes = [
   {
     path: "/clicks",
     name: "Clicks",
-    title: "Clicks | Anurag Dubey's Pinterest Picks & Photography",
+    title: "Pinterest Picks by Anurag Dubey",
     description:
       "Photography and Pinterest picks curated by Anurag Dubey: design inspiration, aesthetics and everyday visuals.",
-    heading: "Clicks by Anurag Dubey",
-    summary: "Photography and visual inspiration saved and shot by Anurag Dubey.",
+    heading: "Pinterest picks by Anurag Dubey",
+    summary: "A collection of design references and photography curated by Anurag Dubey on Pinterest.",
     changefreq: "monthly",
     priority: 0.5
   },
   {
     path: "/contact",
     name: "Contact",
-    title: "Contact Anurag Dubey | Let's Cook",
+    title: "Contact Anurag Dubey | Full-Stack Developer in Mumbai",
     description:
       "Contact Anurag Dubey for collaborations, ideas or just a hey. Mostly available on X (Twitter).",
     heading: "Contact Anurag Dubey",
@@ -135,7 +135,7 @@ export const buildJsonLd = (route) => {
     name: siteConfig.siteName,
     givenName: "Anurag",
     familyName: "Dubey",
-    alternateName: siteConfig.alternateNames,
+    alternateName: ["Anurag", "anuraggdubey"],
     url: siteConfig.siteUrl + "/",
     image: absoluteUrl(siteConfig.image),
     jobTitle: siteConfig.jobTitle,
@@ -172,8 +172,14 @@ export const buildJsonLd = (route) => {
   };
 
   const isHome = route.path === "/";
+  const pageTypes = {
+    "/about": "AboutPage",
+    "/projects": "CollectionPage",
+    "/clicks": "CollectionPage",
+    "/contact": "ContactPage"
+  };
   const page = {
-    "@type": isHome ? "ProfilePage" : "WebPage",
+    "@type": isHome ? "ProfilePage" : pageTypes[route.path] ?? "WebPage",
     "@id": isHome ? `${siteConfig.siteUrl}/#profile` : `${url}#webpage`,
     url,
     name: route.title,
@@ -188,8 +194,10 @@ export const buildJsonLd = (route) => {
   const graph = [person, website, page];
 
   if (!isHome) {
+    page.breadcrumb = { "@id": `${url}#breadcrumbs` };
     graph.push({
       "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumbs`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Anurag Dubey", item: siteConfig.siteUrl + "/" },
         { "@type": "ListItem", position: 2, name: route.name, item: url }

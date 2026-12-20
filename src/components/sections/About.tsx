@@ -392,12 +392,12 @@ const About = () => {
         <div className="section-kicker">The lore</div>
 
         <div className="mt-4">
-          <h2
+          <h1
             className="t-heading"
             style={displayStyle}
           >
-            Hey, Anurag here.
-          </h2>
+            About Anurag Dubey
+          </h1>
           <p className="t-sub mt-2 text-justify">
             I'm a Web2 & Web3 dev building clean, dependable stuff across payments, AI and blockchain. Turning ideas into real products people actually use is what I live for. When I'm not building, I'm watching shows or playing sports. Right now I'm locked in on tech and open source. Wanna talk work, or anything else? Hit me up.
           </p>

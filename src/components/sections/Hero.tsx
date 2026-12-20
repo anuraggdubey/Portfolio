@@ -63,7 +63,7 @@ const Hero = () => {
         </div>
 
         <p className="t-sub mt-5">
-          I build Web2 and Web3 products in Mumbai. Outside of code, you’ll usually find me following sports.
+          I’m a full-stack developer and blockchain engineer based in Mumbai. I founded TapPay to make crypto payments as simple as tapping two phones together.
         </p>
 
         <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-[11px] font-medium text-foreground/80">
