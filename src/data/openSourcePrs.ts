@@ -1,177 +1,289 @@
-/**
- * Merged pull requests by @anuraggdubey in repositories he does not own.
- *
- * Snapshot date: 2026-12-16
- * Source query:
- *   author:anuraggdubey is:pr is:merged -user:anuraggdubey
- * GitHub search reported total_count 49 with incomplete_results false.
- * That query drops anuraggdubey/* (his repos and forks). Every repo below
- * was checked and is not a fork.
- *
- * To refresh: rerun the query, regroup repos into the five projects, set each
- * mergedCount to the full project total, and replace `prs` with 3–5 recent
- * merges (title, url, repo, mergedAt). Merges that do not fit a project stay
- * in `otherMergedPullRequests` and still add into `totalMerged`.
- */
-
+// Public GitHub search: author:anuraggdubey is:pr is:merged -user:anuraggdubey
 export type MergedPullRequest = {
   title: string;
   url: string;
-  /** Repository name, without the owner. */
-  repo: string;
-  /** ISO timestamp from the pull request's merged_at field. */
   mergedAt: string;
 };
 
-export type OpenSourceProject = {
-  id: string;
-  name: string;
-  mergedCount: number;
-  /** Public GitHub search of his merged PRs for this org or repo. */
-  searchUrl: string;
-  /** A few recent merges. The row count is `mergedCount`, not `prs.length`. */
-  prs: MergedPullRequest[];
-};
+const featuredProjects = [
+  {
+    id: "jitsi",
+    name: "Jitsi Meet",
+    prs: [
+      {
+        title: "fix(chat): count unread messages while other tabs are open",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18845",
+        mergedAt: "2026-12-18T23:29:15Z",
+      },
+      {
+        title: "fix(e2ee): disable E2EE at the participant threshold",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18859",
+        mergedAt: "2026-12-18T23:27:56Z",
+      },
+      {
+        title: "fix(screen-share): allow stopping a share under moderation",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18861",
+        mergedAt: "2026-12-18T23:26:59Z",
+      },
+      {
+        title: "fix(participants): keep raised-hand queue entries unique",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18844",
+        mergedAt: "2026-12-18T01:00:26Z",
+      },
+    ],
+  },
+  {
+    id: "hydra-db",
+    name: "HydraDB",
+    prs: [
+      {
+        title: "Fix backdated decision visibility in as_of reads",
+        url: "https://github.com/hydra-db/selfgraph/pull/1746",
+        mergedAt: "2026-12-17T07:27:51Z",
+      },
+      {
+        title: "Mark unsourced facts in retrieval context",
+        url: "https://github.com/hydra-db/selfgraph/pull/1705",
+        mergedAt: "2026-12-15T22:06:37Z",
+      },
+    ],
+  },
+  {
+    id: "kubernetes-sigs",
+    name: "Headlamp",
+    prs: [
+      {
+        title: "frontend: Terminal: Handle missing Pod containers",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/9057",
+        mergedAt: "2026-12-05T15:21:28Z",
+      },
+      {
+        title: "frontend: node: Keep node stats on the node that is open",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/8942",
+        mergedAt: "2026-12-05T15:20:08Z",
+      },
+      {
+        title: "frontend: PodDebugTerminal: Cancel the pod watch after each poll",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/8957",
+        mergedAt: "2026-12-05T15:17:29Z",
+      },
+      {
+        title: "backend: Remove the static files temp copy on shutdown",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/8914",
+        mergedAt: "2026-11-30T00:44:21Z",
+      },
+      {
+        title: "backend: drain: Refuse unmanaged pods like kubectl drain",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/8864",
+        mergedAt: "2026-11-29T18:12:00Z",
+      },
+    ],
+  },
+  {
+    id: "assemblyai",
+    name: "AssemblyAI",
+    prs: [
+      {
+        title: "Accept an API key with extra whitespace after Bearer (Fixes #170)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/172",
+        mergedAt: "2026-12-02T07:18:47Z",
+      },
+      {
+        title: "Refuse the upload link in submit_transcript's webhook_url (Fixes #215)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/218",
+        mergedAt: "2026-12-02T07:14:55Z",
+      },
+      {
+        title: "Report style \"custom\" when custom_prompt replaces the summary style (Fixes #217)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/220",
+        mergedAt: "2026-12-01T23:05:03Z",
+      },
+      {
+        title: "Ignore a leading UTF-8 BOM in the JSON body check (Fixes #188)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/190",
+        mergedAt: "2026-12-01T23:03:36Z",
+      },
+      {
+        title: "create_speech inline: say an already-billed speech was cut off instead of \"terminated\" (Fixes #150)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/153",
+        mergedAt: "2026-12-01T22:59:25Z",
+      },
+      {
+        title: "Tell the caller an accepted write may have gone through when its response body drops (Fixes #149)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/151",
+        mergedAt: "2026-12-01T22:59:18Z",
+      },
+      {
+        title: "OAuth discovery: serve the path-aware metadata URL and drop the error code when no credentials are sent (Fixes #117)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/119",
+        mergedAt: "2026-11-26T21:28:25Z",
+      },
+    ],
+  },
+  {
+    id: "nearbuilders",
+    name: "NEAR Builders",
+    prs: [
+      {
+        title: "fix(api): guard tenant status transitions",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/599",
+        mergedAt: "2026-11-27T11:55:15Z",
+      },
+      {
+        title: "fix(registry): isolate per-app and per-network failures in app listing",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/571",
+        mergedAt: "2026-11-27T11:50:48Z",
+      },
+      {
+        title: "fix(api): make event reports read-only for suspended or deleted communities",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/650",
+        mergedAt: "2026-11-27T11:50:41Z",
+      },
+      {
+        title: "fix(proposals): escape LIKE wildcards and collapse per-row submission-count queries",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/575",
+        mergedAt: "2026-11-27T04:25:31Z",
+      },
+      {
+        title: "fix(storage): validate bundle base64, check size before decoding, write entry files last",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/570",
+        mergedAt: "2026-11-27T04:25:20Z",
+      },
+      {
+        title: "fix(api): reserve platform hostname labels and apply the length limit per label",
+        url: "https://github.com/NEARBuilders/citynode.app/pull/598",
+        mergedAt: "2026-11-27T04:17:46Z",
+      },
+      {
+        title: "fix: refuse owning-org and partner-org members as testers whatever their active org is",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/336",
+        mergedAt: "2026-11-24T08:47:38Z",
+      },
+      {
+        title: "fix: cache getRoundGithubIssues and surface truncation/lookup failure (#302)",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/314",
+        mergedAt: "2026-11-19T09:54:15Z",
+      },
+      {
+        title: "fix: stop authors editing feedback once the owner has resolved, dismissed or starred it (#292)",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/293",
+        mergedAt: "2026-11-19T09:50:21Z",
+      },
+      {
+        title: "fix: only accept http(s) links in URL fields (#303)",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/305",
+        mergedAt: "2026-11-19T09:42:15Z",
+      },
+      {
+        title: "fix: retract published feedback events when a round turns private (#304)",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/315",
+        mergedAt: "2026-11-19T09:39:10Z",
+      },
+      {
+        title: "fix(ui): block closing a round when credit candidates fail to load (#253)",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/254",
+        mergedAt: "2026-11-09T22:32:44Z",
+      },
+      {
+        title: "fix(api): protect private round GitHub issue lookups",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/234",
+        mergedAt: "2026-11-08T08:35:00Z",
+      },
+      {
+        title: "fix(projects): hide private metadata from public responses",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/236",
+        mergedAt: "2026-11-07T10:32:10Z",
+      },
+      {
+        title: "Fix personal organization in project picker",
+        url: "https://github.com/NEARBuilders/nearbuilders.org/pull/349",
+        mergedAt: "2026-11-05T19:34:45Z",
+      },
+      {
+        title: "fix(api): make payment webhooks idempotent",
+        url: "https://github.com/NEARBuilders/nearmerch.com/pull/263",
+        mergedAt: "2026-11-02T20:01:30Z",
+      },
+      {
+        title: "fix: handle organization deletion and owner transfer",
+        url: "https://github.com/NEARBuilders/nearbuilders.org/pull/345",
+        mergedAt: "2026-10-31T19:14:01Z",
+      },
+      {
+        title: "fix(api): bound leaderboard history rebuilds",
+        url: "https://github.com/NEARBuilders/activity.nearbuilders.org/pull/96",
+        mergedAt: "2026-10-31T15:04:51Z",
+      },
+      {
+        title: "Fix/atomic round lifecycle 208",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/216",
+        mergedAt: "2026-10-29T00:46:38Z",
+      },
+      {
+        title: "fix(api): enforce private feedback visibility",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/205",
+        mergedAt: "2026-10-25T15:35:55Z",
+      },
+      {
+        title: "fix(ui): hide feedback editing after round expiry",
+        url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/202",
+        mergedAt: "2026-10-23T14:19:42Z",
+      },
+      {
+        title: "Fix/issue 72 GitHub quarantine replay",
+        url: "https://github.com/NEARBuilders/activity.nearbuilders.org/pull/75",
+        mergedAt: "2026-10-21T21:16:14Z",
+      },
+      {
+        title: "fix(api): apply daily ingestion limits to approved sources",
+        url: "https://github.com/NEARBuilders/activity.nearbuilders.org/pull/74",
+        mergedAt: "2026-10-21T15:08:13Z",
+      },
+      {
+        title: "feat(ui): improve orders table — product links & copyable order IDs (#228)",
+        url: "https://github.com/NEARBuilders/nearmerch.com/pull/232",
+        mergedAt: "2026-10-14T18:25:36Z",
+      },
+      {
+        title: "fix: use shared cart item key helper in cart surfaces Fixes #220",
+        url: "https://github.com/NEARBuilders/nearmerch.com/pull/221",
+        mergedAt: "2026-10-12T18:34:13Z",
+      },
+      {
+        title: "fix: propagate and sanitize provider quote errors on checkout (#96)",
+        url: "https://github.com/NEARBuilders/nearmerch.com/pull/206",
+        mergedAt: "2026-09-10T18:51:33Z",
+      },
+      {
+        title: "Remove Printful-restricted countries from checkout dropdown (#102)",
+        url: "https://github.com/NEARBuilders/nearmerch.com/pull/179",
+        mergedAt: "2026-08-13T15:20:22Z",
+      },
+    ],
+  },
+  {
+    id: "multiagency",
+    name: "Extents",
+    prs: [
+      {
+        title: "judge a criterion over every report, never whichever comes first",
+        url: "https://github.com/MultiAgency/extents/pull/41",
+        mergedAt: "2026-11-25T23:21:41Z",
+      },
+      {
+        title: "count a cited page once in a sources check",
+        url: "https://github.com/MultiAgency/extents/pull/36",
+        mergedAt: "2026-11-25T23:16:22Z",
+      },
+      {
+        title: "keep a spent evidence-fetch budget out of the unreachable-host path",
+        url: "https://github.com/MultiAgency/extents/pull/22",
+        mergedAt: "2026-11-24T15:04:41Z",
+      },
+    ],
+  },
+] satisfies { id: string; name: string; prs: MergedPullRequest[] }[];
 
-const pullSearch = (query: string) =>
-  `https://github.com/search?q=${encodeURIComponent(query)}&type=pullrequests`;
+export const projects = [...featuredProjects].sort((a, b) => b.prs.length - a.prs.length);
 
-const AUTHOR = "author:anuraggdubey";
-
-export const openSourceMerged = {
-  asOf: "2026-12-16",
-  username: "anuraggdubey",
-  totalMerged: 49,
-  projects: [
-    {
-      id: "near-builders",
-      name: "NEAR Builders",
-      mergedCount: 27,
-      searchUrl: pullSearch(`is:pr ${AUTHOR} is:merged org:NEARBuilders`),
-      prs: [
-        {
-          title: "fix(api): guard tenant status transitions",
-          url: "https://github.com/NEARBuilders/citynode.app/pull/599",
-          repo: "citynode.app",
-          mergedAt: "2026-11-27T11:55:15Z",
-        },
-        {
-          title: "fix: refuse owning-org and partner-org members as testers whatever their active org is",
-          url: "https://github.com/NEARBuilders/feedback.nearbuilders.org/pull/336",
-          repo: "feedback.nearbuilders.org",
-          mergedAt: "2026-11-24T08:47:38Z",
-        },
-        {
-          title: "Fix personal organization in project picker",
-          url: "https://github.com/NEARBuilders/nearbuilders.org/pull/349",
-          repo: "nearbuilders.org",
-          mergedAt: "2026-11-05T19:34:45Z",
-        },
-        {
-          title: "fix(api): make payment webhooks idempotent",
-          url: "https://github.com/NEARBuilders/nearmerch.com/pull/263",
-          repo: "nearmerch.com",
-          mergedAt: "2026-11-02T20:01:30Z",
-        },
-        {
-          title: "fix(api): bound leaderboard history rebuilds",
-          url: "https://github.com/NEARBuilders/activity.nearbuilders.org/pull/96",
-          repo: "activity.nearbuilders.org",
-          mergedAt: "2026-10-31T15:04:51Z",
-        },
-      ],
-    },
-    {
-      id: "hydradb",
-      name: "HydraDB",
-      mergedCount: 1,
-      searchUrl: pullSearch(`is:pr ${AUTHOR} is:merged org:hydra-db`),
-      prs: [
-        {
-          title: "Mark unsourced facts in retrieval context",
-          url: "https://github.com/hydra-db/selfgraph/pull/1705",
-          repo: "selfgraph",
-          mergedAt: "2026-12-15T22:06:37Z",
-        },
-      ],
-    },
-    {
-      id: "assemblyai",
-      name: "AssemblyAI",
-      mergedCount: 7,
-      searchUrl: pullSearch(`is:pr ${AUTHOR} is:merged org:AssemblyAI`),
-      prs: [
-        {
-          title: "Accept an API key with extra whitespace after Bearer (Fixes #170)",
-          url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/172",
-          repo: "assemblyai-mcp",
-          mergedAt: "2026-12-02T07:18:47Z",
-        },
-        {
-          title: "Refuse the upload link in submit_transcript's webhook_url (Fixes #215)",
-          url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/218",
-          repo: "assemblyai-mcp",
-          mergedAt: "2026-12-02T07:14:55Z",
-        },
-        {
-          title: 'Report style "custom" when custom_prompt replaces the summary style (Fixes #217)',
-          url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/220",
-          repo: "assemblyai-mcp",
-          mergedAt: "2026-12-01T23:05:03Z",
-        },
-        {
-          title: "Ignore a leading UTF-8 BOM in the JSON body check (Fixes #188)",
-          url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/190",
-          repo: "assemblyai-mcp",
-          mergedAt: "2026-12-01T23:03:36Z",
-        },
-      ],
-    },
-    {
-      id: "headlamp",
-      name: "Headlamp",
-      mergedCount: 5,
-      searchUrl: pullSearch(`is:pr ${AUTHOR} is:merged repo:kubernetes-sigs/headlamp`),
-      prs: [
-        {
-          title: "frontend: Terminal: Handle missing Pod containers",
-          url: "https://github.com/kubernetes-sigs/headlamp/pull/9057",
-          repo: "headlamp",
-          mergedAt: "2026-12-05T15:21:28Z",
-        },
-        {
-          title: "frontend: node: Keep node stats on the node that is open",
-          url: "https://github.com/kubernetes-sigs/headlamp/pull/8942",
-          repo: "headlamp",
-          mergedAt: "2026-12-05T15:20:08Z",
-        },
-        {
-          title: "frontend: PodDebugTerminal: Cancel the pod watch after each poll",
-          url: "https://github.com/kubernetes-sigs/headlamp/pull/8957",
-          repo: "headlamp",
-          mergedAt: "2026-12-05T15:17:29Z",
-        },
-        {
-          title: "backend: Remove the static files temp copy on shutdown",
-          url: "https://github.com/kubernetes-sigs/headlamp/pull/8914",
-          repo: "headlamp",
-          mergedAt: "2026-11-30T00:44:21Z",
-        },
-      ],
-    },
-    {
-      id: "headlamp-plugins",
-      name: "Headlamp Plugins",
-      mergedCount: 0,
-      searchUrl: pullSearch(`is:pr ${AUTHOR} is:merged repo:headlamp-k8s/plugins`),
-      prs: [],
-    },
-  ] satisfies OpenSourceProject[],
-};
-
-/** Merged PRs that count toward the total and do not get their own row. */
-export const otherMergedPullRequests = [
-  { repo: "Nakshatra05/Deja-Vu-Memories", count: 4 },
-  { repo: "MultiAgency/extents", count: 3 },
-  { repo: "Demiladepy/zeta-labs", count: 2 },
-] as const;
+export const totalMerged = projects.reduce((total, project) => total + project.prs.length, 0);

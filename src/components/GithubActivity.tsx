@@ -120,7 +120,7 @@ const GithubActivity = () => {
             <div className="flex items-end justify-between gap-3">
               <div>
                 <div className="section-kicker">Receipts</div>
-                <h2 className="t-heading mt-2">GitHub activity</h2>
+                <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight">GitHub activity</h2>
               </div>
               <a
                 href={`https://github.com/${USERNAME}`}
@@ -136,7 +136,7 @@ const GithubActivity = () => {
             <p className="t-sub mt-1">
               {graph ? (
                 <>
-                  <span className="font-semibold text-foreground">{graph.total.toLocaleString()}</span> contributions and counting. The graph doesn't lie.
+                  <span className="font-normal text-foreground">{graph.total.toLocaleString()}</span> contributions in the past year.
                 </>
               ) : (
                 'Pulling the receipts...'

@@ -1,62 +1,32 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import OpenSourcePrs from '@/components/OpenSourcePrs';
-import { openSourceMerged, otherMergedPullRequests } from '@/data/openSourcePrs';
+import { projects, totalMerged } from '@/data/openSourcePrs';
 
 describe('open source merged PRs', () => {
-  it('keeps the snapshot consistent with the GitHub total', () => {
-    expect(openSourceMerged.projects.map((project) => project.name)).toEqual([
-      'NEAR Builders',
-      'HydraDB',
-      'AssemblyAI',
-      'Headlamp',
-      'Headlamp Plugins',
-    ]);
-
-    const projectTotal = openSourceMerged.projects.reduce((sum, project) => sum + project.mergedCount, 0);
-    const otherTotal = otherMergedPullRequests.reduce((sum, repo) => sum + repo.count, 0);
-    expect(projectTotal + otherTotal).toBe(openSourceMerged.totalMerged);
-    expect(openSourceMerged.totalMerged).toBe(49);
-
-    for (const project of openSourceMerged.projects) {
-      expect(project.prs.length).toBeLessThanOrEqual(5);
-      expect(project.prs.length).toBeLessThanOrEqual(Math.max(project.mergedCount, 0));
-      expect(project.searchUrl).toContain('https://github.com/search?q=');
-      expect(project.searchUrl).toContain('author%3Aanuraggdubey');
-      expect(project.searchUrl).toContain('is%3Amerged');
-      expect(project.searchUrl).toContain('type=pullrequests');
-      for (const pr of project.prs) {
-        expect(pr.url).toMatch(/^https:\/\/github\.com\/.+\/pull\/\d+$/);
-        expect(pr.mergedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-      }
-    }
+  it('counts each verified pull request once', () => {
+    const urls = projects.flatMap(project => project.prs.map(pr => pr.url));
+    expect(new Set(urls).size).toBe(totalMerged);
+    expect(totalMerged).toBe(48);
   });
 
-  it('expands a project row from the keyboard-accessible trigger', () => {
+  it('ranks the featured projects by merge count and reveals their PRs on demand', () => {
     render(<OpenSourcePrs />);
+    expect(screen.getByRole('heading', { name: '100+ PRs merged on GitHub' })).toBeVisible();
+    expect(screen.getAllByRole('button').map(button => button.textContent)).toEqual([
+      'NEAR Builders27 merged', 'AssemblyAI7 merged', 'Headlamp5 merged',
+      'Jitsi Meet4 merged', 'Extents3 merged', 'HydraDB2 merged',
+    ]);
+    fireEvent.click(screen.getByRole('button', { name: /Jitsi Meet/ }));
+    const jitsi = screen.getByRole('region', { name: /Jitsi Meet/ });
+    expect(within(jitsi).getAllByRole('link')).toHaveLength(4);
+    expect(within(jitsi).getByRole('link', { name: /count unread messages/ }))
+      .toHaveAttribute('href', 'https://github.com/jitsi/jitsi-meet/pull/18845');
 
-    expect(screen.getByRole('heading', { name: '49 PRs merged' })).toBeInTheDocument();
-
-    const trigger = screen.getByRole('button', { name: /NEAR Builders/i });
-    expect(trigger.tagName).toBe('BUTTON');
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    fireEvent.click(trigger);
-
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    const panelId = trigger.getAttribute('aria-controls');
-    expect(panelId).toBeTruthy();
-    const panel = document.getElementById(panelId!);
-    expect(panel).not.toBeNull();
-
-    const link = within(panel!).getByRole('link', { name: /guard tenant status transitions/i });
-    expect(link).toHaveAttribute('href', 'https://github.com/NEARBuilders/citynode.app/pull/599');
-    expect(within(panel!).getByText('citynode.app')).toBeInTheDocument();
-    expect(within(panel!).getByText('Nov 27, 2026')).toBeInTheDocument();
-
-    const all = within(panel!).getByRole('link', { name: 'View all PRs on GitHub' });
-    expect(all).toHaveAttribute('href', expect.stringContaining('org%3ANEARBuilders'));
-
-    expect(screen.getByRole('button', { name: /Headlamp Plugins/i })).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(screen.getByRole('button', { name: /HydraDB/ }));
+    const hydra = screen.getByRole('region', { name: /HydraDB/ });
+    expect(within(hydra).getAllByRole('link')).toHaveLength(2);
+    expect(within(hydra).getByRole('link', { name: /backdated decision/ }))
+      .toHaveAttribute('href', 'https://github.com/hydra-db/selfgraph/pull/1746');
   });
 });
