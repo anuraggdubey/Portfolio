@@ -24,6 +24,15 @@ export const achievements: AchievementItem[] = [
     icon: Sparkles,
   },
   {
+    title: 'Selected for Codex for Open Source',
+    tag: 'Selected',
+    org: 'OpenAI',
+    desc: 'Selected by OpenAI for Codex for Open Source, a program that supports open-source software maintainers.',
+    link: 'https://developers.openai.com/community/codex-for-oss',
+    linkLabel: 'About Codex for Open Source',
+    icon: Sparkles,
+  },
+  {
     title: 'Stellar InstaAwards Grant Selection',
     tag: 'Grant Selected',
     org: 'Stellar Mastery Program',
