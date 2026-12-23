@@ -262,23 +262,18 @@ const featuredProjects = [
     ],
   },
   {
-    id: "multiagency",
-    name: "Extents",
+    id: "uber-causalml",
+    name: "Uber CausalML",
     prs: [
       {
-        title: "judge a criterion over every report, never whichever comes first",
-        url: "https://github.com/MultiAgency/extents/pull/41",
-        mergedAt: "2026-11-25T23:21:41Z",
+        title: "Reset X-learner propensities when fit() is given p",
+        url: "https://github.com/uber/causalml/pull/1129",
+        mergedAt: "2026-12-23T07:04:16Z",
       },
       {
-        title: "count a cited page once in a sources check",
-        url: "https://github.com/MultiAgency/extents/pull/36",
-        mergedAt: "2026-11-25T23:16:22Z",
-      },
-      {
-        title: "keep a spent evidence-fetch budget out of the unreachable-host path",
-        url: "https://github.com/MultiAgency/extents/pull/22",
-        mergedAt: "2026-11-24T15:04:41Z",
+        title: "Keep pandas column names and dtypes when the S-learner adds the treatment column",
+        url: "https://github.com/uber/causalml/pull/1125",
+        mergedAt: "2026-12-23T07:01:37Z",
       },
     ],
   },

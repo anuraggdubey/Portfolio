@@ -33,6 +33,16 @@ export const achievements: AchievementItem[] = [
     icon: Sparkles,
   },
   {
+    title: '1x Grant Recipient',
+    tag: '$500 Grant',
+    org: 'Waterfall Fund',
+    desc: 'Received a $500 grant for building Restore Grill, a free browser app to practice losing and restoring a Bitcoin wallet on Signet, including scam drills built to be translated.',
+    link: 'https://restorexgrill.vercel.app',
+    linkLabel: 'Open Restore Grill',
+    image: '/logos/waterfall-fund.svg',
+    icon: Award,
+  },
+  {
     title: 'Stellar InstaAwards Grant Selection',
     tag: 'Grant Selected',
     org: 'Stellar Mastery Program',
