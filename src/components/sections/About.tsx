@@ -1,7 +1,8 @@
 import { useRef } from 'react';
-import { ArrowRight, Award, BriefcaseBusiness, ExternalLink, GraduationCap, Trophy } from 'lucide-react';
+import { ArrowRight, Award, BriefcaseBusiness, GraduationCap, Trophy } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import { achievements, type AchievementItem } from '@/data/achievements';
+import AchievementLink from '@/components/AchievementLink';
 import FoundedSection from '@/components/FoundedSection';
 import GithubActivity from '@/components/GithubActivity';
 
@@ -349,15 +350,7 @@ const AchievementsSection = ({ items }: { items: AchievementItem[] }) => (
                   {item.title}
                 </p>
                 {item.link && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors"
-                    title={item.linkLabel || 'View link'}
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  <AchievementLink href={item.link} label={item.linkLabel} />
                 )}
               </div>
               <p className="text-[13px] text-foreground/80 sm:text-[14px]">

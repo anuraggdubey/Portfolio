@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
 import { achievements } from '@/data/achievements';
+import AchievementLink from '@/components/AchievementLink';
 import FoundedSection from '@/components/FoundedSection';
 import ShowMore from '@/components/ShowMore';
 
@@ -127,15 +127,7 @@ const AboutPreview = () => {
                         {item.title}
                       </h3>
                       {item.link && (
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors"
-                          title={item.linkLabel || 'View link'}
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
+                        <AchievementLink href={item.link} label={item.linkLabel} />
                       )}
                     </div>
                     <p className="text-[13px] text-foreground/80 sm:text-[14px]">
