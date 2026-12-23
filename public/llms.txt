@@ -10,9 +10,10 @@ Instagram: https://instagram.com/anuragdubeyyyy
 Telegram: https://t.me/anuraggdubey
 
 ## About
-- Full-stack developer, blockchain engineer and open-source contributor.
+- Full-stack developer, blockchain engineer and open-source contributor, including merged pull requests to Uber CausalML.
 - Founder of TapPay, a multi-chain contactless payments app (tap two phones over NFC or pay an @username). Website: https://tapxpay.vercel.app/ and repo: https://github.com/anuraggdubey/Tap-Pay
 - Top 2 of 5,000+ developers in the Stellar Developers Program (Feb 2026 to Aug 2026), earning ₹60K for projects built.
+- 1x Grant Recipient: $500 from Waterfall Fund for Restore Grill, a free browser app to practice losing and restoring a Bitcoin wallet on Signet. https://restorexgrill.vercel.app
 - Winner at Syndicate by Maximor (global hackathon, track win) with Verity, and Socials prize at Monad Blitz Mumbai with TapPay.
 - Top 20 finalist at Build & Grow AI Hackathon 2.0 (Google GDG, NMIMS).
 - Studies Computer Science at Rizvi College, University of Mumbai.

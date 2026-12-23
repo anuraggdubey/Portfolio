@@ -57,7 +57,7 @@ const AboutPreview = () => {
           </h2>
 
           <p className="t-sub mt-2 text-left">
-            I placed in the top two of 5,000+ developers in the Stellar Developers Program. I also contribute to open-source projects including Jitsi Meet, Headlamp and HydraDB’s SelfGraph.
+            I placed in the top two of 5,000+ developers in the Stellar Developers Program. I also contribute to open-source projects including Uber CausalML, Jitsi Meet, Headlamp and HydraDB’s SelfGraph.
           </p>
 
           {/* Work Experience Section */}
