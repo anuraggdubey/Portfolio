@@ -1,13 +1,32 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import fs from "fs";
 
-/** Runs the Vercel-style functions in /api during `vite dev`, so the visitor counter works locally. */
+/** Runs the Vercel-style functions in /api during `vite dev`, so local pages can hit the same routes. */
 const devApi = (): Plugin => ({
   name: "dev-api",
   apply: "serve",
   configureServer(server) {
-    server.middlewares.use("/api/visit", async (req, res) => {
+    server.middlewares.use(async (req, res, next) => {
+      const pathname = req.url?.split("?")[0] ?? "";
+      if (!pathname.startsWith("/api/")) {
+        next();
+        return;
+      }
+
+      const name = pathname.slice("/api/".length);
+      if (!/^[\w-]+$/.test(name)) {
+        next();
+        return;
+      }
+
+      const modulePath = `/api/${name}.ts`;
+      if (!fs.existsSync(path.resolve(server.config.root, `.${modulePath}`))) {
+        next();
+        return;
+      }
+
       const chunks: Buffer[] = [];
       for await (const chunk of req) chunks.push(chunk as Buffer);
       const raw = Buffer.concat(chunks).toString("utf8");
@@ -32,7 +51,7 @@ const devApi = (): Plugin => ({
       });
 
       try {
-        const mod = await server.ssrLoadModule("/api/visit.ts");
+        const mod = await server.ssrLoadModule(modulePath);
         await mod.default(shimReq, shimRes);
       } catch (error) {
         console.error(error);
@@ -45,7 +64,7 @@ const devApi = (): Plugin => ({
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  // Make DATABASE_URL from .env.local available to the dev API (never exposed to the browser bundle).
+  // Make DATABASE_URL / GITHUB_TOKEN from .env.local available to the dev API (never exposed to the browser bundle).
   Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
 
   return {

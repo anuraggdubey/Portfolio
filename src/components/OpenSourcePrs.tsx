@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, GitMerge } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { projects, totalMerged, type MergedPullRequest } from '@/data/openSourcePrs';
+import { projects as fallbackProjects, totalMerged as fallbackTotal, type MergedPullRequest } from '@/data/openSourcePrs';
+import { isOpenSourcePrsPayload, type FeaturedProject } from '@/lib/featuredOpenSource';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -27,6 +29,28 @@ function PullRequestLink({ pr }: { pr: MergedPullRequest }) {
 }
 
 export default function OpenSourcePrs({ className = 'mt-10' }: { className?: string }) {
+  const [projects, setProjects] = useState<FeaturedProject[]>(fallbackProjects);
+  const [totalMerged, setTotalMerged] = useState(fallbackTotal);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch('/api/open-source-prs')
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((payload: unknown) => {
+        if (cancelled || !isOpenSourcePrsPayload(payload) || payload.projects.length === 0) return;
+        setProjects(payload.projects);
+        setTotalMerged(payload.totalMerged);
+      })
+      .catch(() => {
+        /* keep the verified static snapshot if the live feed is unavailable */
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <section id="open-source-prs" aria-label="Merged pull requests" className={className}>
       <h3 className="font-body text-sm font-normal">
@@ -37,8 +61,8 @@ export default function OpenSourcePrs({ className = 'mt-10' }: { className?: str
         {projects.map((project) => (
           <AccordionItem key={project.id} value={project.id} className="rounded-xl border-0 data-[state=open]:bg-foreground/[0.035]">
             <AccordionTrigger className="gap-3 rounded-xl px-4 py-3 text-left font-body text-base font-normal hover:bg-foreground/[0.04] hover:text-brand hover:no-underline">
-              <span>{project.name}</span>
-              <span className="ml-auto text-xs tabular-nums text-muted-foreground">{project.prs.length} merged</span>
+              <span className="min-w-0 break-words">{project.name}</span>
+              <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">{project.prs.length} merged</span>
             </AccordionTrigger>
             <AccordionContent className="px-2 pb-2">
               <ul className="font-body font-normal">
