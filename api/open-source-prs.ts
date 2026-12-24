@@ -6,7 +6,7 @@ import {
   groupMergedPullRequests,
   type MergedPullRequest,
   type OpenSourcePrsPayload,
-} from '../src/lib/featuredOpenSource';
+} from './_lib/featuredOpenSource.js';
 
 /**
  * Live merged-PR feed for the featured open-source projects.
