@@ -5,11 +5,37 @@ export type MergedPullRequest = {
   mergedAt: string;
 };
 
-const featuredProjects = [
+export type FeaturedProject = {
+  id: string;
+  name: string;
+  prs: MergedPullRequest[];
+};
+
+export const featuredProjects: FeaturedProject[] = [
   {
     id: "jitsi",
     name: "Jitsi Meet",
     prs: [
+      {
+        title: "fix(invite): resolve the dial-in page against the meeting URL",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18898",
+        mergedAt: "2026-12-24T00:05:38Z",
+      },
+      {
+        title: "fix(calendar-sync): localize date headings on mobile",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18897",
+        mergedAt: "2026-12-24T00:05:09Z",
+      },
+      {
+        title: "fix(chat): highlight search matches at their original text offsets",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18896",
+        mergedAt: "2026-12-24T00:04:23Z",
+      },
+      {
+        title: "fix(follow-me): cancel obsolete pending pin commands",
+        url: "https://github.com/jitsi/jitsi-meet/pull/18860",
+        mergedAt: "2026-12-24T00:04:09Z",
+      },
       {
         title: "fix(chat): count unread messages while other tabs are open",
         url: "https://github.com/jitsi/jitsi-meet/pull/18845",
@@ -50,7 +76,7 @@ const featuredProjects = [
   },
   {
     id: "kubernetes-sigs",
-    name: "Headlamp",
+    name: "Headlamp / Kubernetes",
     prs: [
       {
         title: "frontend: Terminal: Handle missing Pod containers",
@@ -277,7 +303,7 @@ const featuredProjects = [
       },
     ],
   },
-] satisfies { id: string; name: string; prs: MergedPullRequest[] }[];
+];
 
 export const projects = [...featuredProjects].sort((a, b) => b.prs.length - a.prs.length);
 
