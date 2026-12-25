@@ -12,19 +12,24 @@ import {
  * Live merged-PR feed for the featured open-source projects.
  *
  * One paginated GitHub search (`author:anuraggdubey is:pr is:merged`) is grouped into the
- * featured orgs/repos. Results are cached in memory and on the CDN so page views do not
- * each hit GitHub. `GITHUB_TOKEN` is optional and only raises the rate limit.
+ * featured orgs/repos. Live responses are cached on Vercel's CDN. GitHub calls fail fast
+ * so a Search timeout cannot pin the function near the 10s Hobby limit. `GITHUB_TOKEN`
+ * is optional and only raises the rate limit.
  */
 
 const GITHUB_SEARCH_URL = 'https://api.github.com/search/issues';
-const CACHE_TTL_MS = 30 * 60 * 1000;
-const ERROR_CACHE_TTL_MS = 60 * 1000;
+const GITHUB_TIMEOUT_MS = 4_000;
+const LIVE_CACHE_SECONDS = 3600;
+const LIVE_SWR_SECONDS = 86400;
+const FALLBACK_CACHE_SECONDS = 60;
+const MEMORY_TTL_MS = LIVE_CACHE_SECONDS * 1000;
 const MAX_PAGES = 10;
 const ALLOWED_HOSTS = new Set(['anuragdubey.space', 'www.anuragdubey.space', 'localhost', '127.0.0.1']);
 
 type CacheEntry = { expiresAt: number; payload: OpenSourcePrsPayload };
 
 let memoryCache: CacheEntry | null = null;
+let lastGoodPayload: OpenSourcePrsPayload | null = null;
 
 const originAllowed = (origin: string | undefined) => {
   if (!origin) return true;
@@ -71,7 +76,10 @@ async function fetchMergedPullRequests(): Promise<MergedPullRequest[]> {
     url.searchParams.set('sort', 'updated');
     url.searchParams.set('order', 'desc');
 
-    const response = await fetch(url, { headers: githubHeaders() });
+    const response = await fetch(url, {
+      headers: githubHeaders(),
+      signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+    });
     if (!response.ok) {
       throw new Error(`GitHub search failed with ${response.status}`);
     }
@@ -99,21 +107,46 @@ async function fetchMergedPullRequests(): Promise<MergedPullRequest[]> {
   return collected;
 }
 
-async function loadPayload(): Promise<{ payload: OpenSourcePrsPayload; ttlMs: number }> {
+function cacheHeaders(kind: 'live' | 'fallback') {
+  if (kind === 'live') {
+    const cdn = `public, s-maxage=${LIVE_CACHE_SECONDS}, stale-while-revalidate=${LIVE_SWR_SECONDS}, stale-if-error=${LIVE_SWR_SECONDS}`;
+    return {
+      // Browsers should not keep a long-lived copy; the CDN holds the live payload.
+      cacheControl: `public, max-age=0, s-maxage=${LIVE_CACHE_SECONDS}, stale-while-revalidate=${LIVE_SWR_SECONDS}`,
+      cdnCacheControl: cdn,
+    };
+  }
+
+  const cdn = `public, s-maxage=${FALLBACK_CACHE_SECONDS}, stale-while-revalidate=${FALLBACK_CACHE_SECONDS}`;
+  return {
+    cacheControl: `public, max-age=0, s-maxage=${FALLBACK_CACHE_SECONDS}, stale-while-revalidate=${FALLBACK_CACHE_SECONDS}`,
+    cdnCacheControl: cdn,
+  };
+}
+
+async function loadPayload(): Promise<{ payload: OpenSourcePrsPayload; cache: 'live' | 'fallback' }> {
   if (memoryCache && memoryCache.expiresAt > Date.now()) {
-    return { payload: memoryCache.payload, ttlMs: Math.max(0, memoryCache.expiresAt - Date.now()) };
+    return {
+      payload: memoryCache.payload,
+      cache: memoryCache.payload.source === 'github' ? 'live' : 'fallback',
+    };
   }
 
   try {
     const live = groupMergedPullRequests(await fetchMergedPullRequests());
     const payload = buildOpenSourcePayload(live, 'github');
-    memoryCache = { expiresAt: Date.now() + CACHE_TTL_MS, payload };
-    return { payload, ttlMs: CACHE_TTL_MS };
+    lastGoodPayload = payload;
+    memoryCache = { expiresAt: Date.now() + MEMORY_TTL_MS, payload };
+    return { payload, cache: 'live' };
   } catch (error) {
     console.error('open-source-prs api error', error);
+    if (lastGoodPayload) {
+      memoryCache = { expiresAt: Date.now() + FALLBACK_CACHE_SECONDS * 1000, payload: lastGoodPayload };
+      return { payload: lastGoodPayload, cache: 'live' };
+    }
     const payload = fallbackOpenSourcePayload();
-    memoryCache = { expiresAt: Date.now() + ERROR_CACHE_TTL_MS, payload };
-    return { payload, ttlMs: ERROR_CACHE_TTL_MS };
+    memoryCache = { expiresAt: Date.now() + FALLBACK_CACHE_SECONDS * 1000, payload };
+    return { payload, cache: 'fallback' };
   }
 }
 
@@ -126,8 +159,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(403).json({ error: 'Forbidden' });
   }
 
-  const { payload, ttlMs } = await loadPayload();
-  const maxAge = Math.max(30, Math.floor(ttlMs / 1000));
-  res.setHeader('Cache-Control', `public, s-maxage=${maxAge}, stale-while-revalidate=3600`);
+  const { payload, cache } = await loadPayload();
+  const headers = cacheHeaders(cache);
+  res.setHeader('Cache-Control', headers.cacheControl);
+  res.setHeader('CDN-Cache-Control', headers.cdnCacheControl);
+  res.setHeader('Vercel-CDN-Cache-Control', headers.cdnCacheControl);
   return res.status(200).json(payload);
 }

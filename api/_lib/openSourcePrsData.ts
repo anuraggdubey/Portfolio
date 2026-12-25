@@ -55,13 +55,18 @@ export const featuredProjects: FeaturedProject[] = [
         title: "fix(participants): keep raised-hand queue entries unique",
         url: "https://github.com/jitsi/jitsi-meet/pull/18844",
         mergedAt: "2026-12-18T01:00:26Z",
-      },
+      }
     ],
   },
   {
     id: "hydra-db",
     name: "HydraDB",
     prs: [
+      {
+        title: "Fix historical source counts in relations.list with known_at",
+        url: "https://github.com/hydra-db/selfgraph/pull/1894",
+        mergedAt: "2026-12-25T01:32:01Z",
+      },
       {
         title: "Fix backdated decision visibility in as_of reads",
         url: "https://github.com/hydra-db/selfgraph/pull/1746",
@@ -71,7 +76,7 @@ export const featuredProjects: FeaturedProject[] = [
         title: "Mark unsourced facts in retrieval context",
         url: "https://github.com/hydra-db/selfgraph/pull/1705",
         mergedAt: "2026-12-15T22:06:37Z",
-      },
+      }
     ],
   },
   {
@@ -102,13 +107,68 @@ export const featuredProjects: FeaturedProject[] = [
         title: "backend: drain: Refuse unmanaged pods like kubectl drain",
         url: "https://github.com/kubernetes-sigs/headlamp/pull/8864",
         mergedAt: "2026-11-29T18:12:00Z",
-      },
+      }
     ],
   },
   {
     id: "assemblyai",
     name: "AssemblyAI",
     prs: [
+      {
+        title: "get_transcript: report a redacted audio file that doesn't exist as unavailable, not pending (Fixes #169)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/171",
+        mergedAt: "2026-12-25T05:33:15Z",
+      },
+      {
+        title: "Render API error in get_transcript text output for completed transcripts (Fixes #295)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/297",
+        mergedAt: "2026-12-25T03:25:46Z",
+      },
+      {
+        title: "Include Retry-After wait in understand_transcript 429 errors (Fixes #294)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/296",
+        mergedAt: "2026-12-25T03:25:42Z",
+      },
+      {
+        title: "Support all 25 speech languages in create_speech (Fixes #280)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/283",
+        mergedAt: "2026-12-24T22:20:42Z",
+      },
+      {
+        title: "Send progress while LLM Gateway calls run ",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/219",
+        mergedAt: "2026-12-24T21:46:56Z",
+      },
+      {
+        title: "List create_speech on the homepage when TTS is enabled (Fixes #189)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/191",
+        mergedAt: "2026-12-24T21:46:53Z",
+      },
+      {
+        title: "Preserve recognition confidence in get_transcript (Fixes #281)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/282",
+        mergedAt: "2026-12-24T21:46:49Z",
+      },
+      {
+        title: "summarize_transcript: report LLM Gateway rate limits and pass on Retry-After (Fixes #134)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/135",
+        mergedAt: "2026-12-24T21:46:41Z",
+      },
+      {
+        title: "OAuth exchange: share one exchange across concurrent requests with the same token (Fixes #133)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/136",
+        mergedAt: "2026-12-24T21:46:36Z",
+      },
+      {
+        title: "Warn that a write which failed before any response may still have gone through (Fixes #157)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/158",
+        mergedAt: "2026-12-24T21:46:28Z",
+      },
+      {
+        title: "fix: deny all non-TTS products in create_speech token (Fixes #240)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/247",
+        mergedAt: "2026-12-24T21:46:24Z",
+      },
       {
         title: "Accept an API key with extra whitespace after Bearer (Fixes #170)",
         url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/172",
@@ -143,7 +203,7 @@ export const featuredProjects: FeaturedProject[] = [
         title: "OAuth discovery: serve the path-aware metadata URL and drop the error code when no credentials are sent (Fixes #117)",
         url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/119",
         mergedAt: "2026-11-26T21:28:25Z",
-      },
+      }
     ],
   },
   {
@@ -284,13 +344,23 @@ export const featuredProjects: FeaturedProject[] = [
         title: "Remove Printful-restricted countries from checkout dropdown (#102)",
         url: "https://github.com/NEARBuilders/nearmerch.com/pull/179",
         mergedAt: "2026-08-13T15:20:22Z",
-      },
+      }
     ],
   },
   {
     id: "uber-causalml",
     name: "Uber CausalML",
     prs: [
+      {
+        title: "Keep sample weights in R-learner bootstrap confidence intervals",
+        url: "https://github.com/uber/causalml/pull/1184",
+        mergedAt: "2026-12-25T03:55:52Z",
+      },
+      {
+        title: "Use the current rows for X-learner propensity scores in estimate_ate",
+        url: "https://github.com/uber/causalml/pull/1183",
+        mergedAt: "2026-12-25T03:55:45Z",
+      },
       {
         title: "Reset X-learner propensities when fit() is given p",
         url: "https://github.com/uber/causalml/pull/1129",
@@ -300,7 +370,7 @@ export const featuredProjects: FeaturedProject[] = [
         title: "Keep pandas column names and dtypes when the S-learner adds the treatment column",
         url: "https://github.com/uber/causalml/pull/1125",
         mergedAt: "2026-12-23T07:01:37Z",
-      },
+      }
     ],
   },
 ];
