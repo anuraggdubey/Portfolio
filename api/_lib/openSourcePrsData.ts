@@ -63,6 +63,16 @@ export const featuredProjects: FeaturedProject[] = [
     name: "HydraDB",
     prs: [
       {
+        title: "Preserve decision status history when retyping entities or renaming types",
+        url: "https://github.com/hydra-db/selfgraph/pull/2069",
+        mergedAt: "2026-12-25T17:24:17Z",
+      },
+      {
+        title: "Retire source-backed facts before scheduled replacements",
+        url: "https://github.com/hydra-db/selfgraph/pull/1964",
+        mergedAt: "2026-12-25T16:24:57Z",
+      },
+      {
         title: "Preserve earlier retirements in historical relation lists after reassertion",
         url: "https://github.com/hydra-db/selfgraph/pull/1909",
         mergedAt: "2026-12-25T15:08:15Z",
