@@ -1,0 +1,38 @@
+name: Sync open-source PRs
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Refresh featured merged PR baseline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-open-source-prs.mjs
+
+      - name: Commit and push if the baseline changed
+        run: |
+          if git diff --quiet -- api/_lib/openSourcePrsData.ts; then
+            echo "No baseline changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/_lib/openSourcePrsData.ts
+          git commit -m "Sync featured merged PR baseline from GitHub"
+          git push origin HEAD:main

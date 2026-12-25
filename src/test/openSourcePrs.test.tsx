@@ -12,59 +12,70 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const projectById = (id: string) => {
+  const project = projects.find(entry => entry.id === id);
+  if (!project) throw new Error(`Missing featured project ${id}`);
+  return project;
+};
+
 describe('open source merged PRs', () => {
   it('counts each verified pull request once', () => {
     const urls = projects.flatMap(project => project.prs.map(pr => pr.url));
     expect(new Set(urls).size).toBe(totalMerged);
-    expect(totalMerged).toBe(51);
+    expect(totalMerged).toBeGreaterThanOrEqual(65);
+    expect(projectById('jitsi').prs.length).toBeGreaterThanOrEqual(8);
+    expect(projectById('assemblyai').prs.length).toBeGreaterThanOrEqual(18);
+    expect(projectById('hydra-db').prs.length).toBeGreaterThanOrEqual(3);
+    expect(projectById('uber-causalml').prs.length).toBeGreaterThanOrEqual(4);
   });
 
   it('ranks the featured projects by merge count and reveals their PRs on demand', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
     render(<OpenSourcePrs />);
     expect(screen.getByRole('heading', { name: '100+ PRs merged on GitHub' })).toBeVisible();
-    expect(screen.getByText('51 merges across 6 featured projects')).toBeVisible();
-    expect(screen.getAllByRole('button').map(button => button.textContent)).toEqual([
-      'NEAR Builders27 merged', 'Jitsi Meet8 merged', 'AssemblyAI7 merged',
-      'Headlamp / Kubernetes5 merged', 'HydraDB2 merged', 'Uber CausalML2 merged',
-    ]);
+    expect(screen.getByText(`${totalMerged} merges across ${projects.length} featured projects`)).toBeVisible();
+    expect(screen.getAllByRole('button').map(button => button.textContent)).toEqual(
+      projects.map(project => `${project.name}${project.prs.length} merged`),
+    );
     expect(screen.queryByRole('button', { name: /Extents/ })).not.toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /Jitsi Meet/ }));
     const jitsi = screen.getByRole('region', { name: /Jitsi Meet/ });
-    expect(within(jitsi).getAllByRole('link')).toHaveLength(8);
+    expect(within(jitsi).getAllByRole('link')).toHaveLength(projectById('jitsi').prs.length);
     expect(within(jitsi).getByRole('link', { name: /dial-in page/ }))
       .toHaveAttribute('href', 'https://github.com/jitsi/jitsi-meet/pull/18898');
-    expect(within(jitsi).getByRole('link', { name: /count unread messages/ }))
-      .toHaveAttribute('href', 'https://github.com/jitsi/jitsi-meet/pull/18845');
 
     fireEvent.click(screen.getByRole('button', { name: /HydraDB/ }));
     const hydra = screen.getByRole('region', { name: /HydraDB/ });
-    expect(within(hydra).getAllByRole('link')).toHaveLength(2);
-    expect(within(hydra).getByRole('link', { name: /backdated decision/ }))
-      .toHaveAttribute('href', 'https://github.com/hydra-db/selfgraph/pull/1746');
+    expect(within(hydra).getAllByRole('link')).toHaveLength(projectById('hydra-db').prs.length);
+    expect(within(hydra).getByRole('link', { name: /historical source counts/ }))
+      .toHaveAttribute('href', 'https://github.com/hydra-db/selfgraph/pull/1894');
 
     fireEvent.click(screen.getByRole('button', { name: /Uber CausalML/ }));
     const causalml = screen.getByRole('region', { name: /Uber CausalML/ });
-    expect(within(causalml).getAllByRole('link')).toHaveLength(2);
-    expect(within(causalml).getByRole('link', { name: /Reset X-learner propensities/ }))
-      .toHaveAttribute('href', 'https://github.com/uber/causalml/pull/1129');
-    expect(within(causalml).getByRole('link', { name: /Keep pandas column names/ }))
-      .toHaveAttribute('href', 'https://github.com/uber/causalml/pull/1125');
+    expect(within(causalml).getAllByRole('link')).toHaveLength(projectById('uber-causalml').prs.length);
+    expect(within(causalml).getByRole('link', { name: /R-learner bootstrap/ }))
+      .toHaveAttribute('href', 'https://github.com/uber/causalml/pull/1184');
+    expect(within(causalml).getByRole('link', { name: /X-learner propensity/ }))
+      .toHaveAttribute('href', 'https://github.com/uber/causalml/pull/1183');
+
+    fireEvent.click(screen.getByRole('button', { name: /AssemblyAI/ }));
+    const assembly = screen.getByRole('region', { name: /AssemblyAI/ });
+    expect(within(assembly).getAllByRole('link')).toHaveLength(projectById('assemblyai').prs.length);
+    expect(within(assembly).getByRole('link', { name: /redacted audio file/ }))
+      .toHaveAttribute('href', 'https://github.com/AssemblyAI/assemblyai-mcp/pull/171');
   });
 
   it('replaces the static snapshot when the live GitHub feed returns newer featured merges', async () => {
+    const extra = {
+      title: 'docs: newly merged Jitsi follow-up',
+      url: 'https://github.com/jitsi/jitsi-meet/pull/18999',
+      mergedAt: '2026-12-24T12:00:00Z',
+    };
     const live = buildOpenSourcePayload(
       groupMergedPullRequests([
-        {
-          title: 'fix(chat): count unread messages while other tabs are open',
-          url: 'https://github.com/jitsi/jitsi-meet/pull/18845',
-          mergedAt: '2026-12-18T23:29:15Z',
-        },
-        {
-          title: 'docs: newly merged Jitsi follow-up',
-          url: 'https://github.com/jitsi/jitsi-meet/pull/18999',
-          mergedAt: '2026-12-24T12:00:00Z',
-        },
+        ...projectById('jitsi').prs,
+        extra,
       ]),
       'github',
     );
@@ -75,12 +86,13 @@ describe('open source merged PRs', () => {
     })));
 
     render(<OpenSourcePrs />);
+    const nextCount = projectById('jitsi').prs.length + 1;
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /Jitsi Meet/ })).toHaveTextContent('9 merged');
+      expect(screen.getByRole('button', { name: /Jitsi Meet/ })).toHaveTextContent(`${nextCount} merged`);
     });
     fireEvent.click(screen.getByRole('button', { name: /Jitsi Meet/ }));
     expect(screen.getByRole('link', { name: /newly merged Jitsi follow-up/ }))
-      .toHaveAttribute('href', 'https://github.com/jitsi/jitsi-meet/pull/18999');
+      .toHaveAttribute('href', extra.url);
   });
 });
 
@@ -123,8 +135,7 @@ describe('featured GitHub grouping', () => {
       },
     ]);
     const jitsi = merged.find(project => project.id === 'jitsi');
-    expect(jitsi?.prs.length).toBe(8);
-    expect(merged[0].id).toBe('nearbuilders');
-    expect(merged[1].id).toBe('jitsi');
+    expect(jitsi?.prs.length).toBe(projectById('jitsi').prs.length);
+    expect(merged[0].prs.length).toBeGreaterThanOrEqual(merged[1].prs.length);
   });
 });

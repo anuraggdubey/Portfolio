@@ -39,8 +39,12 @@ export default function OpenSourcePrs({ className = 'mt-10' }: { className?: str
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((payload: unknown) => {
         if (cancelled || !isOpenSourcePrsPayload(payload) || payload.projects.length === 0) return;
-        setProjects(payload.projects);
-        setTotalMerged(payload.totalMerged);
+        // Keep the higher verified count if a later fallback would otherwise rewind the list.
+        setProjects((current) => {
+          const currentTotal = current.reduce((total, project) => total + project.prs.length, 0);
+          return payload.totalMerged < currentTotal ? current : payload.projects;
+        });
+        setTotalMerged((currentTotal) => (payload.totalMerged < currentTotal ? currentTotal : payload.totalMerged));
       })
       .catch(() => {
         /* keep the verified static snapshot if the live feed is unavailable */
