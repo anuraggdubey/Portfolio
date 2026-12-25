@@ -63,6 +63,16 @@ export const featuredProjects: FeaturedProject[] = [
     name: "HydraDB",
     prs: [
       {
+        title: "Preserve earlier retirements in historical relation lists after reassertion",
+        url: "https://github.com/hydra-db/selfgraph/pull/1909",
+        mergedAt: "2026-12-25T15:08:15Z",
+      },
+      {
+        title: "Fix preference corrections with custom opposite IDs",
+        url: "https://github.com/hydra-db/selfgraph/pull/1965",
+        mergedAt: "2026-12-25T13:04:56Z",
+      },
+      {
         title: "Fix historical source counts in relations.list with known_at",
         url: "https://github.com/hydra-db/selfgraph/pull/1894",
         mergedAt: "2026-12-25T01:32:01Z",
