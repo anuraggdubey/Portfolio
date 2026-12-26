@@ -135,6 +135,11 @@ export const featuredProjects: FeaturedProject[] = [
     name: "AssemblyAI",
     prs: [
       {
+        title: "Reject language_confidence_threshold without language_detection",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/410",
+        mergedAt: "2026-12-26T01:16:19Z",
+      },
+      {
         title: "get_transcript: report a redacted audio file that doesn't exist as unavailable, not pending (Fixes #169)",
         url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/171",
         mergedAt: "2026-12-25T05:33:15Z",
