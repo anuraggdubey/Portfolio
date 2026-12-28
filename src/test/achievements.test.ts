@@ -32,17 +32,18 @@ describe('portfolio achievements', () => {
     });
   });
 
-  it('lists the Waterfall Fund 1x grant for Restore Grill once', () => {
+  it('lists the Bitcoin Foundation 1x grant for Restore Grill once', () => {
     const grantEntries = achievements.filter(
       ({ title }) => title === '1x Grant Recipient',
     );
 
     expect(grantEntries).toHaveLength(1);
     expect(grantEntries[0]).toMatchObject({
-      org: 'Waterfall Fund',
+      org: 'Bitcoin Foundation',
       tag: '$500 Grant',
       link: 'https://restorexgrill.vercel.app',
       linkLabel: 'Open Restore Grill',
+      image: '/logos/bitcoin.svg',
     });
     expect(grantEntries[0].desc).toContain('Restore Grill');
     expect(grantEntries[0].desc).toContain('$500');
