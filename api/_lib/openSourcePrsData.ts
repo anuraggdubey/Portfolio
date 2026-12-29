@@ -387,6 +387,16 @@ export const featuredProjects: FeaturedProject[] = [
     name: "Uber CausalML",
     prs: [
       {
+        title: "#1364: Preserve DR-learner ATE confidence intervals when training rows are reordered",
+        url: "https://github.com/uber/causalml/pull/1366",
+        mergedAt: "2026-12-29T21:02:46Z",
+      },
+      {
+        title: "#1355: Keep tied scores together in TMLE gain and Qini curves",
+        url: "https://github.com/uber/causalml/pull/1356",
+        mergedAt: "2026-12-29T15:57:25Z",
+      },
+      {
         title: "Keep sample weights in R-learner bootstrap confidence intervals",
         url: "https://github.com/uber/causalml/pull/1184",
         mergedAt: "2026-12-25T03:55:52Z",
