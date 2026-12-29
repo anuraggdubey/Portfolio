@@ -63,6 +63,11 @@ export const featuredProjects: FeaturedProject[] = [
     name: "HydraDB",
     prs: [
       {
+        title: "Respect max_count when a replacement overlaps a scheduled relation end",
+        url: "https://github.com/hydra-db/selfgraph/pull/2084",
+        mergedAt: "2026-12-28T22:47:10Z",
+      },
+      {
         title: "Preserve decision status history when retyping entities or renaming types",
         url: "https://github.com/hydra-db/selfgraph/pull/2069",
         mergedAt: "2026-12-25T17:24:17Z",
@@ -134,6 +139,11 @@ export const featuredProjects: FeaturedProject[] = [
     id: "assemblyai",
     name: "AssemblyAI",
     prs: [
+      {
+        title: "fix: guard invalid 2xx responses and transcript records (Fixes #239)",
+        url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/248",
+        mergedAt: "2026-12-29T01:36:19Z",
+      },
       {
         title: "Reject language_confidence_threshold without language_detection",
         url: "https://github.com/AssemblyAI/assemblyai-mcp/pull/410",
