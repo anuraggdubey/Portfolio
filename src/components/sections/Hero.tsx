@@ -2,6 +2,7 @@ import { ExternalLink, FileText, Github, Linkedin, Mail, MapPin, Twitter } from 
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import ContourBand from '../ContourBand';
+import { resumeUrl } from '@/lib/links';
 import mainPic from '../../../ss/avatar.png';
 
 const socials = [
@@ -44,7 +45,7 @@ const Hero = () => {
 
             <div className="mt-3 flex flex-wrap gap-2">
               <a
-                href="https://drive.google.com/file/d/1bt9Tsu6Tbvujwo0l1flfq3fJDG0jgrYv/view?usp=sharing"
+                href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-[6px] border border-border bg-secondary/50 px-2.5 py-1 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-secondary"

@@ -41,11 +41,11 @@ describe('portfolio achievements', () => {
     expect(grantEntries[0]).toMatchObject({
       org: 'Bitcoin Foundation',
       tag: '$500 Grant',
-      link: 'https://restorexgrill.vercel.app',
-      linkLabel: 'Open Restore Grill',
       image: '/logos/bitcoin.svg',
     });
     expect(grantEntries[0].desc).toContain('Restore Grill');
     expect(grantEntries[0].desc).toContain('$500');
+    expect(grantEntries[0].link).toBeUndefined();
+    expect(grantEntries[0].linkLabel).toBeUndefined();
   });
 });

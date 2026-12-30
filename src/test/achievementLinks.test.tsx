@@ -5,7 +5,7 @@ import { isExternalHref } from '@/lib/links';
 
 describe('achievement proof links', () => {
   it('treats http(s) URLs as external and site paths as internal', () => {
-    expect(isExternalHref('https://restorexgrill.vercel.app')).toBe(true);
+    expect(isExternalHref('https://github.com/anuraggdubey/Execra6')).toBe(true);
     expect(isExternalHref('http://example.com')).toBe(true);
     expect(isExternalHref('/proof/stellar-top-2-proof.jpg')).toBe(false);
     expect(isExternalHref('/proof/codex-open-source-proof.png')).toBe(false);
@@ -30,11 +30,11 @@ describe('achievement proof links', () => {
     expect(codexProof).not.toHaveAttribute('target');
 
     rerender(
-      <AchievementLink href="https://restorexgrill.vercel.app" label="Open Restore Grill" />,
+      <AchievementLink href="https://github.com/anuraggdubey/Execra6" label="View Execra6" />,
     );
 
-    const externalLink = screen.getByRole('link', { name: 'Open Restore Grill' });
-    expect(externalLink).toHaveAttribute('href', 'https://restorexgrill.vercel.app');
+    const externalLink = screen.getByRole('link', { name: 'View Execra6' });
+    expect(externalLink).toHaveAttribute('href', 'https://github.com/anuraggdubey/Execra6');
     expect(externalLink).toHaveAttribute('target', '_blank');
     expect(externalLink).toHaveAttribute('rel', 'noopener noreferrer');
   });

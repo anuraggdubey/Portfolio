@@ -5,6 +5,7 @@ import { achievements, type AchievementItem } from '@/data/achievements';
 import AchievementLink from '@/components/AchievementLink';
 import FoundedSection from '@/components/FoundedSection';
 import GithubActivity from '@/components/GithubActivity';
+import { resumeUrl } from '@/lib/links';
 
 import mumbaiUniImg from '../../../ss/mumbai uni.png';
 import rumiImg from '../../../ss/rumi.png';
@@ -395,7 +396,7 @@ const About = () => {
             I'm a Web2 & Web3 dev building clean, dependable stuff across payments, AI and blockchain. Turning ideas into real products people actually use is what I live for. When I'm not building, I'm watching shows or playing sports. Right now I'm locked in on tech and open source. Wanna talk work, or anything else? Hit me up.
           </p>
           <a
-            href="https://drive.google.com/file/d/1bt9Tsu6Tbvujwo0l1flfq3fJDG0jgrYv/view?usp=sharing"
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-foreground/70 underline decoration-border underline-offset-[3px] transition-all duration-300 hover:gap-1.5 hover:text-foreground"
