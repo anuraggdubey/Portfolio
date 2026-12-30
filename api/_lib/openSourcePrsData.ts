@@ -63,6 +63,16 @@ export const featuredProjects: FeaturedProject[] = [
     name: "HydraDB",
     prs: [
       {
+        title: "Preserve null attribute defaults when importing exported facts",
+        url: "https://github.com/hydra-db/selfgraph/pull/2248",
+        mergedAt: "2026-12-30T02:10:32Z",
+      },
+      {
+        title: "Respect historical visibility in retrieve with explicit entity IDs",
+        url: "https://github.com/hydra-db/selfgraph/pull/2241",
+        mergedAt: "2026-12-29T23:11:51Z",
+      },
+      {
         title: "Respect max_count when a replacement overlaps a scheduled relation end",
         url: "https://github.com/hydra-db/selfgraph/pull/2084",
         mergedAt: "2026-12-28T22:47:10Z",
