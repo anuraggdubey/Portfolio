@@ -3,6 +3,7 @@ import { ArrowRight, Award, BriefcaseBusiness, GraduationCap, Trophy } from 'luc
 import { motion, useInView } from 'framer-motion';
 import { achievements, type AchievementItem } from '@/data/achievements';
 import AchievementLink from '@/components/AchievementLink';
+import AmbassadorSection from '@/components/AmbassadorSection';
 import FoundedSection from '@/components/FoundedSection';
 import GithubActivity from '@/components/GithubActivity';
 import { resumeUrl } from '@/lib/links';
@@ -256,6 +257,7 @@ const ExperienceSection = ({ items }: { items: ExperienceEntry[] }) => (
           </div>
         </motion.div>
       ))}
+      <AmbassadorSection />
     </div>
   </motion.section>
 );

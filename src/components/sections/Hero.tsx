@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import ContourBand from '../ContourBand';
 import { resumeUrl } from '@/lib/links';
+import { ambassadorOrganizations } from '@/data/ambassadors';
 import mainPic from '../../../ss/avatar.png';
 
 const socials = [
@@ -79,8 +80,7 @@ const Hero = () => {
           <MapPin className="h-3.5 w-3.5" />
           Mumbai, India
           <span className="text-muted-foreground/50 text-[10px] mx-1">•</span>
-          Stellar Ambassador India
-
+          <span>Ambassador: {ambassadorOrganizations.map(({ name }) => name).join(' & ')}</span>
         </div>
 
         <div className="mt-5 flex items-center gap-2">

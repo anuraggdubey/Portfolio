@@ -4,6 +4,7 @@ import { achievements } from '@/data/achievements';
 import AchievementLink from '@/components/AchievementLink';
 import FoundedSection from '@/components/FoundedSection';
 import ShowMore from '@/components/ShowMore';
+import AmbassadorSection from '@/components/AmbassadorSection';
 
 import stellarImg from '../../../ss/stellar.png';
 import rumiImg from '../../../ss/rumi.png';
@@ -93,6 +94,7 @@ const AboutPreview = () => {
                 </div>
               </div>
             ))}
+            <AmbassadorSection />
           </div>
           </div>
 
