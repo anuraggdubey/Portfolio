@@ -12,15 +12,14 @@ import {
  * Live merged-PR feed for the featured open-source projects.
  *
  * One paginated GitHub search (`author:anuraggdubey is:pr is:merged`) is grouped into the
- * featured orgs/repos. Live responses are cached on Vercel's CDN. GitHub calls fail fast
- * so a Search timeout cannot pin the function near the 10s Hobby limit. `GITHUB_TOKEN`
- * is optional and only raises the rate limit.
+ * featured orgs/repos. Live responses stay on the CDN for a few minutes so a newly merged
+ * PR shows up quickly, including on the first visit after an idle period. GitHub calls
+ * fail before the function timeout. `GITHUB_TOKEN` is optional and only raises the rate limit.
  */
 
 const GITHUB_SEARCH_URL = 'https://api.github.com/search/issues';
-const GITHUB_TIMEOUT_MS = 4_000;
-const LIVE_CACHE_SECONDS = 3600;
-const LIVE_SWR_SECONDS = 86400;
+const GITHUB_TIMEOUT_MS = 8_000;
+const LIVE_CACHE_SECONDS = 300;
 const FALLBACK_CACHE_SECONDS = 60;
 const MEMORY_TTL_MS = LIVE_CACHE_SECONDS * 1000;
 const MAX_PAGES = 10;
@@ -109,10 +108,11 @@ async function fetchMergedPullRequests(): Promise<MergedPullRequest[]> {
 
 function cacheHeaders(kind: 'live' | 'fallback') {
   if (kind === 'live') {
-    const cdn = `public, s-maxage=${LIVE_CACHE_SECONDS}, stale-while-revalidate=${LIVE_SWR_SECONDS}, stale-if-error=${LIVE_SWR_SECONDS}`;
+    // Keep the CDN window short and skip stale-while-revalidate so the first visitor
+    // after a quiet period waits for a fresh GitHub payload instead of yesterday's counts.
+    const cdn = `public, s-maxage=${LIVE_CACHE_SECONDS}, stale-if-error=${FALLBACK_CACHE_SECONDS}`;
     return {
-      // Browsers should not keep a long-lived copy; the CDN holds the live payload.
-      cacheControl: `public, max-age=0, s-maxage=${LIVE_CACHE_SECONDS}, stale-while-revalidate=${LIVE_SWR_SECONDS}`,
+      cacheControl: `public, max-age=0, s-maxage=${LIVE_CACHE_SECONDS}`,
       cdnCacheControl: cdn,
     };
   }
@@ -141,8 +141,9 @@ async function loadPayload(): Promise<{ payload: OpenSourcePrsPayload; cache: 'l
   } catch (error) {
     console.error('open-source-prs api error', error);
     if (lastGoodPayload) {
+      // Reused payloads are not fresh GitHub data; keep them off the long live CDN window.
       memoryCache = { expiresAt: Date.now() + FALLBACK_CACHE_SECONDS * 1000, payload: lastGoodPayload };
-      return { payload: lastGoodPayload, cache: 'live' };
+      return { payload: lastGoodPayload, cache: 'fallback' };
     }
     const payload = fallbackOpenSourcePayload();
     memoryCache = { expiresAt: Date.now() + FALLBACK_CACHE_SECONDS * 1000, payload };

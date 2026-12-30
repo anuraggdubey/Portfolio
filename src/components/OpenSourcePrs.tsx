@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, GitMerge } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { projects as fallbackProjects, totalMerged as fallbackTotal, type MergedPullRequest } from '@/data/openSourcePrs';
-import { isOpenSourcePrsPayload, type FeaturedProject } from '@/lib/featuredOpenSource';
+import { projects as fallbackProjects, type MergedPullRequest } from '@/data/openSourcePrs';
+import {
+  isOpenSourcePrsPayload,
+  mergeWithFallback,
+  type FeaturedProject,
+  type OpenSourcePrsPayload,
+} from '@/lib/featuredOpenSource';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
+const REFRESH_MS = 5 * 60 * 1000;
 
 function PullRequestLink({ pr }: { pr: MergedPullRequest }) {
   const [, , repo, , number] = new URL(pr.url).pathname.split('/');
@@ -28,30 +34,47 @@ function PullRequestLink({ pr }: { pr: MergedPullRequest }) {
   );
 }
 
+function currentPayload(projects: FeaturedProject[]): OpenSourcePrsPayload {
+  return {
+    projects,
+    totalMerged: projects.reduce((total, project) => total + project.prs.length, 0),
+    source: 'fallback',
+    updatedAt: '',
+  };
+}
+
 export default function OpenSourcePrs({ className = 'mt-10' }: { className?: string }) {
   const [projects, setProjects] = useState<FeaturedProject[]>(fallbackProjects);
-  const [totalMerged, setTotalMerged] = useState(fallbackTotal);
+  const totalMerged = projects.reduce((total, project) => total + project.prs.length, 0);
 
   useEffect(() => {
     let cancelled = false;
 
-    fetch('/api/open-source-prs')
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((payload: unknown) => {
-        if (cancelled || !isOpenSourcePrsPayload(payload) || payload.projects.length === 0) return;
-        // Keep the higher verified count if a later fallback would otherwise rewind the list.
-        setProjects((current) => {
-          const currentTotal = current.reduce((total, project) => total + project.prs.length, 0);
-          return payload.totalMerged < currentTotal ? current : payload.projects;
+    const applyPayload = (payload: unknown) => {
+      if (cancelled || !isOpenSourcePrsPayload(payload) || payload.projects.length === 0) return;
+      setProjects((current) => mergeWithFallback(payload.projects, currentPayload(current)));
+    };
+
+    const load = () => {
+      fetch('/api/open-source-prs', { cache: 'no-store' })
+        .then((response) => (response.ok ? response.json() : Promise.reject()))
+        .then(applyPayload)
+        .catch(() => {
+          /* keep the verified snapshot if the live feed is unavailable */
         });
-        setTotalMerged((currentTotal) => (payload.totalMerged < currentTotal ? currentTotal : payload.totalMerged));
-      })
-      .catch(() => {
-        /* keep the verified static snapshot if the live feed is unavailable */
-      });
+    };
+
+    load();
+    const interval = window.setInterval(load, REFRESH_MS);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       cancelled = true;
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, []);
 

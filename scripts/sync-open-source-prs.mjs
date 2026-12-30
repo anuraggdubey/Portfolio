@@ -147,7 +147,47 @@ export const totalMerged = projects.reduce((total, project) => total + project.p
 `;
 }
 
-const live = groupFeatured(await fetchMergedPullRequests());
+const parseExistingProjects = (source) => {
+  const projects = [];
+  for (const block of source.split(/\n  \{\n    id: /).slice(1)) {
+    const id = block.match(/^"([^"]+)"/)?.[1];
+    const name = block.match(/name: "([^"]+)"/)?.[1];
+    if (!id || !name) continue;
+    const prs = [];
+    const prRe = /title: ("(?:\\.|[^"\\])*"),\s*url: ("(?:\\.|[^"\\])*"),\s*mergedAt: ("(?:\\.|[^"\\])*")/g;
+    let match = prRe.exec(block);
+    while (match) {
+      prs.push({
+        title: JSON.parse(match[1]),
+        url: JSON.parse(match[2]),
+        mergedAt: JSON.parse(match[3]),
+      });
+      match = prRe.exec(block);
+    }
+    projects.push({ id, name, prs });
+  }
+  return projects;
+};
+
+const mergeBaseline = (liveProjects, previousProjects) => {
+  const previousById = new Map(previousProjects.map((project) => [project.id, project]));
+  return liveProjects.map((project) => {
+    const previous = previousById.get(project.id);
+    const byUrl = new Map();
+    for (const pr of [...(previous?.prs ?? []), ...project.prs]) {
+      if (!pr?.url || !pr.title || !pr.mergedAt) continue;
+      byUrl.set(pr.url, pr);
+    }
+    const prs = [...byUrl.values()].sort((a, b) => b.mergedAt.localeCompare(a.mergedAt) || a.url.localeCompare(b.url));
+    if (previous && prs.length < previous.prs.length) {
+      throw new Error(`Refusing to drop ${project.name} from ${previous.prs.length} to ${prs.length} merged PRs`);
+    }
+    return { ...project, prs };
+  });
+};
+
+const previous = readFileSync(DATA_PATH, 'utf8');
+const live = mergeBaseline(groupFeatured(await fetchMergedPullRequests()), parseExistingProjects(previous));
 for (const project of live) {
   if (project.prs.length === 0) {
     throw new Error(`Refusing to write an empty baseline for ${project.name}`);
@@ -155,7 +195,6 @@ for (const project of live) {
 }
 
 const next = renderDataFile(live);
-const previous = readFileSync(DATA_PATH, 'utf8');
 if (previous === next) {
   console.log('Open-source PR baseline already up to date.');
   process.exit(0);

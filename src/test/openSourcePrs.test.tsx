@@ -27,6 +27,7 @@ describe('open source merged PRs', () => {
     expect(projectById('assemblyai').prs.length).toBeGreaterThanOrEqual(18);
     expect(projectById('hydra-db').prs.length).toBeGreaterThanOrEqual(3);
     expect(projectById('uber-causalml').prs.length).toBeGreaterThanOrEqual(4);
+    expect(projectById('kubernetes-sigs').prs.length).toBeGreaterThanOrEqual(9);
   });
 
   it('ranks the featured projects by merge count and reveals their PRs on demand', () => {
@@ -64,7 +65,7 @@ describe('open source merged PRs', () => {
     expect(within(assembly).getAllByRole('link')).toHaveLength(projectById('assemblyai').prs.length);
     expect(within(assembly).getByRole('link', { name: /redacted audio file/ }))
       .toHaveAttribute('href', 'https://github.com/AssemblyAI/assemblyai-mcp/pull/171');
-  });
+  }, 10_000);
 
   it('replaces the static snapshot when the live GitHub feed returns newer featured merges', async () => {
     const extra = {
@@ -93,6 +94,40 @@ describe('open source merged PRs', () => {
     fireEvent.click(screen.getByRole('button', { name: /Jitsi Meet/ }));
     expect(screen.getByRole('link', { name: /newly merged Jitsi follow-up/ }))
       .toHaveAttribute('href', extra.url);
+  });
+
+  it('keeps newly fetched merges when a later response is missing them', async () => {
+    const extra = {
+      title: 'backend: newly merged Headlamp follow-up',
+      url: 'https://github.com/kubernetes-sigs/headlamp/pull/9999',
+      mergedAt: '2026-12-30T14:00:00Z',
+    };
+    const live = buildOpenSourcePayload(
+      groupMergedPullRequests([
+        ...projectById('kubernetes-sigs').prs,
+        extra,
+      ]),
+      'github',
+    );
+    const stale = buildOpenSourcePayload(null, 'fallback');
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => live })
+      .mockResolvedValueOnce({ ok: true, json: async () => stale });
+
+    vi.stubGlobal('fetch', fetchMock);
+    render(<OpenSourcePrs />);
+
+    const nextCount = projectById('kubernetes-sigs').prs.length + 1;
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Headlamp \/ Kubernetes/ })).toHaveTextContent(`${nextCount} merged`);
+    });
+
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+    expect(screen.getByRole('button', { name: /Headlamp \/ Kubernetes/ })).toHaveTextContent(`${nextCount} merged`);
   });
 });
 

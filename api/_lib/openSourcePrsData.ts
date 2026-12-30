@@ -119,6 +119,26 @@ export const featuredProjects: FeaturedProject[] = [
     name: "Headlamp / Kubernetes",
     prs: [
       {
+        title: "backend: multiplexer: Reject dot segments in client watch paths",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/9433",
+        mergedAt: "2026-12-30T13:59:11Z",
+      },
+      {
+        title: "backend: multiplexer: Limit client WebSocket message size",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/9125",
+        mergedAt: "2026-12-30T13:58:30Z",
+      },
+      {
+        title: "backend: serviceproxy: Restrict redirects to service origin",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/9484",
+        mergedAt: "2026-12-30T13:49:43Z",
+      },
+      {
+        title: "backend: portforward: Retry transient Pod status failures",
+        url: "https://github.com/kubernetes-sigs/headlamp/pull/9677",
+        mergedAt: "2026-12-30T13:45:55Z",
+      },
+      {
         title: "frontend: Terminal: Handle missing Pod containers",
         url: "https://github.com/kubernetes-sigs/headlamp/pull/9057",
         mergedAt: "2026-12-05T15:21:28Z",
