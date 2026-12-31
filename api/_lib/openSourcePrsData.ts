@@ -63,6 +63,16 @@ export const featuredProjects: FeaturedProject[] = [
     name: "HydraDB",
     prs: [
       {
+        title: "Break search score ties by ID before applying k",
+        url: "https://github.com/hydra-db/selfgraph/pull/2342",
+        mergedAt: "2026-12-31T18:25:20Z",
+      },
+      {
+        title: "Preserve decision timestamps during relation type renames",
+        url: "https://github.com/hydra-db/selfgraph/pull/2328",
+        mergedAt: "2026-12-31T18:20:51Z",
+      },
+      {
         title: "Preserve null attribute defaults when importing exported facts",
         url: "https://github.com/hydra-db/selfgraph/pull/2248",
         mergedAt: "2026-12-30T02:10:32Z",
