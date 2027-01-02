@@ -427,6 +427,11 @@ export const featuredProjects: FeaturedProject[] = [
     name: "Uber CausalML",
     prs: [
       {
+        title: "#1595: Preserve uplift feature ordering in synthetic data",
+        url: "https://github.com/uber/causalml/pull/1596",
+        mergedAt: "2027-01-02T20:19:26Z",
+      },
+      {
         title: "#1364: Preserve DR-learner ATE confidence intervals when training rows are reordered",
         url: "https://github.com/uber/causalml/pull/1366",
         mergedAt: "2026-12-29T21:02:46Z",
